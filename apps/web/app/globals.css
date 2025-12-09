@@ -27,9 +27,10 @@ body {
 
 @layer components {
   .layout-container {
-    max-width: 1280px;
+    max-width: 1920px;
     margin-left: auto;
     margin-right: auto;
+    padding:1rem;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
@@ -48,6 +49,7 @@ body {
     /* Kluczowa zmiana: gap zapobiega nachodzeniu elementów */
     gap: 1rem; 
     padding-bottom: 1.5rem;
+    padding: 0.2rem;
   }
   .deal-card:hover {
     border-color: #404040;
@@ -66,7 +68,6 @@ body {
     backdrop-filter: blur(4px);
     position: relative;
     overflow: hidden;
-    color: #d1fae5; /* Bardzo jasna zieleń tekstu */
   }
   
   .ai-box-title {
@@ -86,13 +87,19 @@ body {
     margin-top: 1.5rem;
     background-color: white;
     border-radius: 0.75rem;
-    height: 14rem;
+    height: 8rem;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1rem;
     position: relative;
     box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .deal-image-container img {
+    max-height: 100%; /* Obrazek nie może być wyższy niż kontener */
+    max-width: 100%;
+    object-fit: contain; /* Obrazek skaluje się zachowując proporcje */
   }
 
   /* Przycisk Główny */
@@ -114,6 +121,9 @@ body {
     background-color: var(--accent-red);
     text-decoration: none;
     box-shadow: 0 4px 14px 0 rgba(224,62,45,0.4);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    margin-right: 0.5rem;
   }
   .btn-action:hover {
     background-color: var(--accent-red-hover);
@@ -146,14 +156,27 @@ body {
     border-color: var(--accent-orange);
     box-shadow: 0 0 0 1px var(--accent-orange);
   }
+  .search-icon-wrapper {
+    position: absolute;
+    left: 1rem;           /* Odległość od lewej krawędzi */
+    top: 50%;             /* Ustawia górę elementu na 50% wysokości rodzica */
+    transform: translateY(-50%); /* Cofa element o połowę jego wysokości w górę - to centruje idealnie */
+    pointer-events: none; /* Kliknięcie w lupę przeniesie kursor do inputa pod spodem */
+    color: #9ca3af;       /* Kolor szary (text-gray-400) */
+    display: flex;        /* Zapewnia, że sama ikona SVG jest wycentrowana w wrapperze */
+    }
 }
 
-/* Grid Fallback */
 .deals-grid {
   display: grid;
   gap: 2rem;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  /* To jest kluczowa linijka:
+     - repeat(auto-fill, ...): Wstaw tyle kolumn, ile się zmieści.
+     - minmax(320px, 1fr): Każda kolumna ma mieć MINIMUM 320px. 
+       Jeśli jest miejsce, rozciągnij ją (1fr), ale nie węziej niż 320px.
+  */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  
+  /* Opcjonalnie: ograniczenie maksymalnej szerokości siatki, jeśli nie chcesz, by karty były gigantyczne na 4k */
+  width: 100%;
 }
-@media (min-width: 768px) { .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1536px) { .deals-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

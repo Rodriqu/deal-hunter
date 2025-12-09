@@ -155,7 +155,7 @@ const DealCard = ({ deal }: { deal: typeof MOCK_DEALS[0] }) => {
          </a>
          
          <div className="text-right mt-3 text-[10px] text-gray-600 flex justify-center items-center font-medium">
-            <Calendar className="w-3 h-3 mr-1.5 opacity-50" /> {formattedDate}
+            {formattedDate}
          </div>
       </div>
     </div>
@@ -193,7 +193,7 @@ export default function Page() {
             {/* SEARCH BAR */}
             <div className="flex-1 w-full flex justify-center">
                 <div className="search-container"> 
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <div className="search-icon-wrapper">
                         <Search className="h-5 w-5 text-gray-400 group-focus-within:text-[#ff5500] transition-colors" />
                     </div>
                     <input 
