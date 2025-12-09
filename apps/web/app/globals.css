@@ -5,41 +5,155 @@
 :root {
   --background: #0a0a0a;
   --foreground: #ffffff;
+  --accent-red: #E03E2D;
+  --accent-red-hover: #c62828;
+  --accent-orange: #ff5500;
+  --accent-green: #22c55e; /* Nowy kolor bazowy dla AI */
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Usuwamy domyślne style przeglądarki */
   margin: 0;
   padding: 0;
 }
 
-/* Wymuszamy ciemny scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #111;
-}
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+/* Ciemny scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+@layer components {
+  .layout-container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* Karta Oferty - Flexbox z odstępami (gap) */
+  .deal-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 300ms;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    /* Kluczowa zmiana: gap zapobiega nachodzeniu elementów */
+    gap: 1rem; 
+    padding-bottom: 1.5rem;
+  }
+  .deal-card:hover {
+    border-color: #404040;
+    transform: translateY(-2px);
+  }
+
+  /* Sekcja AI - Stały styl (Zielony Glow) */
+  .ai-box {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    /* Efekt szkła i glow */
+    background-color: rgba(34, 197, 94, 0.08); /* Delikatna zieleń */
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.15); /* Poświata */
+    backdrop-filter: blur(4px);
+    position: relative;
+    overflow: hidden;
+    color: #d1fae5; /* Bardzo jasna zieleń tekstu */
+  }
+  
+  .ai-box-title {
+    color: var(--accent-green);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .deal-image-container {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    margin-top: 1.5rem;
+    background-color: white;
+    border-radius: 0.75rem;
+    height: 14rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  /* Przycisk Główny */
+  .btn-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: white;
+    font-weight: 700;
+    padding-top: 1.25rem; /* Wyższy przycisk (py-5) */
+    padding-bottom: 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 200ms;
+    background-color: var(--accent-red);
+    text-decoration: none;
+    box-shadow: 0 4px 14px 0 rgba(224,62,45,0.4);
+  }
+  .btn-action:hover {
+    background-color: var(--accent-red-hover);
+    box-shadow: 0 6px 20px rgba(224,62,45,0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Input Wyszukiwarki */
+  .search-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+  }
+  .search-input {
+    display: block;
+    width: 100%;
+    padding-left: 2.75rem;
+    padding-right: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background-color: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 9999px;
+    color: white;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 150ms;
+  }
+  .search-input:focus {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 1px var(--accent-orange);
+  }
 }
 
-/* Fallback dla Grida, gdyby Tailwind nie załapał od razu */
+/* Grid Fallback */
 .deals-grid {
   display: grid;
   gap: 2rem;
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
-@media (min-width: 768px) {
-  .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+@media (min-width: 768px) { .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1536px) { .deals-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

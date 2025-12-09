@@ -2,8 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { 
-  Bot, Calendar, Tag, AlertTriangle, 
-  Info, Search, X, Flame, ExternalLink
+  Bot, Calendar, Tag, Search, X, ExternalLink
 } from 'lucide-react';
 
 /* --- DANE (MOCK DATA) --- */
@@ -91,28 +90,12 @@ const DealCard = ({ deal }: { deal: typeof MOCK_DEALS[0] }) => {
      day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
   }).format(new Date(deal.pubDate));
 
-  // --- LOGIKA STYLIZACJI AI ---
-  let aiContainerClass = 'border-green-500/30 bg-green-500/5 shadow-[0_0_15px_-3px_rgba(34,197,94,0.15)]';
-  let aiTitleClass = 'text-green-400';
-  let aiIcon = <Bot className="w-4 h-4 mr-2" />;
-
-  if (deal.verdict === AI_VERDICT.WARN) { 
-     aiContainerClass = 'border-red-500/30 bg-red-500/5 shadow-[0_0_15px_-3px_rgba(239,68,68,0.15)]'; 
-     aiTitleClass = 'text-red-400';
-     aiIcon = <AlertTriangle className="w-4 h-4 mr-2" />;
-  }
-  if (deal.verdict === AI_VERDICT.GRAAL) { 
-     aiContainerClass = 'border-purple-500/40 bg-purple-500/10 shadow-[0_0_20px_-3px_rgba(168,85,247,0.25)]'; 
-     aiTitleClass = 'text-purple-400';
-     aiIcon = <Flame className="w-4 h-4 mr-2" />;
-  }
-
   return (
-    <div className="flex flex-col h-full bg-[#141414] border border-[#262626] rounded-2xl overflow-hidden hover:border-[#404040] transition-all duration-300 group shadow-lg">
+    <div className="deal-card">
       
-      {/* 1. TYTUŁ + CENA (Fixed Height) */}
-      <div className="p-6 pb-2 text-center">
-        <div className="h-[3.5rem] flex items-center justify-center mb-1">
+      {/* 1. TYTUŁ + CENA */}
+      <div className="px-6 pt-6 text-center">
+        <div className="flex items-center justify-center mb-1 min-h-[3.5rem]">
             <h3 className="text-[#ff5500] text-xl font-bold leading-tight group-hover:text-orange-400 transition-colors line-clamp-2">
             {deal.title}
             </h3>
@@ -125,8 +108,9 @@ const DealCard = ({ deal }: { deal: typeof MOCK_DEALS[0] }) => {
         </div>
       </div>
 
-      {/* 2. ZDJĘCIE (Fixed Height) */}
-      <div className="mx-6 mt-2 bg-white rounded-xl h-56 flex items-center justify-center p-4 relative shadow-inner">
+      {/* 2. ZDJĘCIE */}
+      {/* Margines górny usunięty w CSS (.deal-image-container), tu kontrolujemy kolejność */}
+      <div className="deal-image-container">
           {deal.imgSrc ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img 
@@ -143,38 +127,34 @@ const DealCard = ({ deal }: { deal: typeof MOCK_DEALS[0] }) => {
           </span>
       </div>
 
-      {/* 3. ANALIZA AI (Równa pozycja) */}
-      <div className="px-6 mt-5 mb-3 flex-shrink-0">
-          <div className={`p-4 rounded-xl border ${aiContainerClass} backdrop-blur-sm relative overflow-hidden`}>
-             <div className={`absolute left-0 top-0 bottom-0 w-1 ${deal.verdict === AI_VERDICT.WARN ? 'bg-red-500' : (deal.verdict === AI_VERDICT.GRAAL ? 'bg-purple-500' : 'bg-green-500')} opacity-50`}></div>
-             
-             <strong className={`flex items-center text-xs uppercase mb-2 ${aiTitleClass} tracking-widest font-bold`}>
-               {aiIcon} Analiza AI
-             </strong>
-             <p className="text-gray-300 text-sm leading-relaxed font-light opacity-95 line-clamp-4">
-               {deal.reason}
-             </p>
-          </div>
+      {/* 3. ANALIZA AI (Zawsze Robot, Zawsze Zielony) */}
+      <div className="ai-box">
+        <div className="ai-box-title">
+            <Bot className="w-4 h-4 mr-2" /> Analiza AI
+        </div>
+        <p className="text-sm leading-relaxed opacity-95 line-clamp-4">
+            {deal.reason}
+        </p>
       </div>
 
-      {/* 4. OPIS (Wypełniacz) */}
-      <div className="px-6 text-gray-400 text-sm leading-relaxed line-clamp-3 mb-6 flex-grow">
+      {/* 4. OPIS */}
+      <div className="px-6 text-gray-400 text-xs leading-relaxed line-clamp-2 flex-grow">
         {deal.description}
       </div>
 
-      {/* 5. PRZYCISK (Naprawiony styl) */}
-      <div className="mt-auto px-6 pb-6">
+      {/* 5. PRZYCISK */}
+      {/* Dodane marginesy boczne px-10 dla efektu "mniejszy ale wyższy" */}
+      <div className="px-10 mt-auto">
          <a 
             href={deal.link} 
             target="_blank"
-            style={{ textDecoration: 'none' }} // Wymuszenie braku podkreślenia
-            className="group/btn relative flex items-center justify-center w-full bg-[#E03E2D] hover:bg-[#c62828] text-white font-bold py-4 rounded-full text-sm uppercase tracking-wider transition-all shadow-[0_4px_14px_0_rgba(224,62,45,0.39)] hover:shadow-[0_6px_20px_rgba(224,62,45,0.23)] hover:-translate-y-0.5"
+            className="btn-action"
          >
             PRZEJDŹ DO OKAZJI 
             <ExternalLink className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
          </a>
          
-         <div className="text-right mt-3 text-[10px] text-gray-600 flex justify-end items-center font-medium">
+         <div className="text-right mt-3 text-[10px] text-gray-600 flex justify-center items-center font-medium">
             <Calendar className="w-3 h-3 mr-1.5 opacity-50" /> {formattedDate}
          </div>
       </div>
@@ -195,12 +175,8 @@ export default function Page() {
     <div className="min-h-screen bg-[#0a0a0a] pb-20 selection:bg-[#ff5500] selection:text-white">
       
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 border-b border-[#262626] backdrop-blur-xl">
-        {/* Wymuszony Flexbox + Ograniczenie szerokości na sztywno stylem */}
-        <div 
-            className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6"
-            style={{ maxWidth: '1280px', margin: '0 auto' }} 
-        >
+      <header className="sticky top-0 z-50 bg-[#0a0a0a]/90 border-b border-[#262626] backdrop-blur-xl">
+        <div className="layout-container py-4 flex flex-col md:flex-row items-center justify-between gap-6">
             
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center gap-3">
@@ -214,16 +190,16 @@ export default function Page() {
                 </div>
             </div>
             
-            {/* SEARCH BAR (NAPRAWIONY - SZTYWNA SZEROKOŚĆ) */}
+            {/* SEARCH BAR */}
             <div className="flex-1 w-full flex justify-center">
-                <div className="relative w-full" style={{ maxWidth: '500px' }}> {/* KRYTYCZNA ZMIANA: Sztywny limit 500px */}
+                <div className="search-container"> 
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <Search className="h-5 w-5 text-gray-400 group-focus-within:text-[#ff5500] transition-colors" />
                     </div>
                     <input 
                       type="text" 
                       placeholder="Szukaj okazji..." 
-                      className="block w-full pl-11 pr-10 py-3 bg-[#1f1f1f] border border-[#333] rounded-full text-white placeholder-gray-500 focus:border-[#ff5500] focus:ring-1 focus:ring-[#ff5500] focus:outline-none transition-all shadow-sm text-sm"
+                      className="search-input"
                       value={search}
                       onChange={e => setSearch(e.target.value)}
                     />
@@ -238,21 +214,13 @@ export default function Page() {
                 </div>
             </div>
 
-            {/* Status */}
-            <div className="flex-shrink-0 flex justify-end">
-                <span className="text-xs font-mono text-[#ff5500] bg-[#ff5500]/10 border border-[#ff5500]/20 px-4 py-2 rounded-full flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-                    </span>
-                    LIVE
-                </span>
-            </div>
+            {/* Spacer (po usunięciu LIVE) dla zachowania flex layout */}
+            <div className="flex-shrink-0 w-[50px] hidden md:block"></div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="layout-container py-10">
         
         {/* Nagłówek Sekcji */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 border-b border-[#262626] pb-6 gap-4">
@@ -267,8 +235,8 @@ export default function Page() {
             </div>
         </div>
 
-        {/* Grid z fallbackiem .deals-grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-8 deals-grid">
+        {/* Grid */}
+        <div className="deals-grid">
             {filtered.map(deal => (
                 <DealCard key={deal.id} deal={deal} />
             ))}
