@@ -40,7 +40,7 @@ const getCachedDeals = unstable_cache(
   ['deals-list-main'], // Klucz cache
   { 
     tags: ['news'], // Kluczowy tag do inwalidacji
-    revalidate: 60 // Fallback
+    revalidate: 3600 // Fallback
   }
 );
 
