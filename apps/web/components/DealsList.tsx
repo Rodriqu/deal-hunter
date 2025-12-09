@@ -67,13 +67,13 @@ const DealCard = ({ deal }: { deal: Deal }) => {
         <div className="ai-box-title">
             <Bot className="w-4 h-4 mr-2" /> Analiza AI
         </div>
-        <p className="text-sm leading-relaxed opacity-95 line-clamp-4">
+        <p className="text-[14px] leading-relaxed opacity-95 line-clamp-4">
             {deal.reason}
         </p>
       </div>
 
       {/* 4. OPIS */}
-      <div className="px-6 text-gray-400 text-xs leading-relaxed line-clamp-2 flex-grow">
+      <div className="px-6 text-gray-400 text-[12px] leading-relaxed line-clamp-2 flex-grow">
         {deal.description}
       </div>
 
@@ -161,7 +161,7 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
       <main className="layout-container py-10">
         
         {/* Nagłówek Sekcji */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 border-b border-[#262626] pb-6 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 gap-4">
             <div>
                 <h2 className="text-3xl font-bold text-white flex items-center gap-3">
                     <span className="w-1.5 h-8 bg-gradient-to-b from-[#ff5500] to-[#E03E2D] rounded-full"></span>
