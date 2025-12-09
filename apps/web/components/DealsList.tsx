@@ -97,7 +97,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
   );
 };
 
-// ----------------------------------------------------
+// ---------------------------------------------------- 
 // 3. KOMPONENT GŁÓWNY (Client Component)
 // ----------------------------------------------------
 export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
