@@ -99,10 +99,7 @@ export async function POST(req: Request) {
 
     // 3. Cache Invalidation 
     if (insertedCount > 0) {
-      // drugi argument 'max' zgodnie z wymogiem Next.js 15+
-      // 'max' oznacza natychmiastowe usunięcie danych z cache (Purge)
-      // Używamy rzutowania 'as any', aby TypeScript nie krzyczał, jeśli definicje typów są stare
-      (revalidateTag as any)('news', 'max');
+      revalidateTag('news', { expire: 0 });
     }
 
     const result: IngestResult = {
