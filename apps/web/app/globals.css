@@ -378,16 +378,41 @@ body {
   margin-top:5px;
 }
 
+.header-results {
+  /* Pozycjonowanie tekstu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Wygląd: Mały, szary tekst */
+  color: #6b7280; /* Bardzo ciemny szary, żeby nie rzucał się w oczy. Jeśli za ciemny, daj #737373 */
+  font-size: 1rem; 
+  font-weight: 500;
+  letter-spacing: 0.02em; /* Lekki odstęp liter dla czytelności małego druku */
+  
+  /* Usuwamy tła i ramki z poprzedniej wersji */
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  
+  /* Na mobile: */
+  margin-top: -0.5rem; /* Lekko podciągamy do góry pod wyszukiwarkę na mobile */
+  width: auto; 
+}
+
 @media (min-width: 768px) {
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between; /* Rozrzuca elementy na boki */
+    align-items: center;
+  }
+
+  /* Dzięki temu szukajka będzie idealnie na środku */
   .header-search-wrapper {
-    /* DESKTOP: Flex layout i centrowanie */
-    flex: 1;
-    max-width: 600px;
-    width: 100%;
-    
-    /* Centrowanie wrappera */
-    margin-left: auto;
-    margin-right: auto;
+    position: absolute; /* Wyrywamy z przepływu, żeby wycentrować idealnie */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 500px; /* Nieco węższa na desktop dla estetyki */
   }
 
   .header-logo {
@@ -404,5 +429,12 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
     
     /* Opcjonalnie: ograniczenie maksymalnej szerokości siatki, jeśli nie chcesz, by karty były gigantyczne na 4k */
+  }
+
+   .header-results {
+    margin-top: 0;
+    min-width: 80px; /* Rezerwuje miejsce, żeby układ nie skakał przy zmianie cyfr */
+    justify-content: flex-end; /* Dopycha tekst do prawej krawędzi kontenera */
+    text-align: right;
   }
 }

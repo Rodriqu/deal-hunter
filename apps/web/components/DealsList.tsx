@@ -153,8 +153,9 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
                 </div>
             </div>
 
-            {/* Spacer na desktopie */}
-          <div className="flex-shrink-0 w-[50px] hidden md:block"></div>
+            <div className="header-results">
+                   <span>Wyniki: {filtered.length}</span>
+                </div>
           </div>
         </div>
       </header>
@@ -162,12 +163,7 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
       {/* Main Content */}
       <main className="layout-container page-content">
         
-        {/* Nagłówek Sekcji */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 gap-4">
-            <div className="text-gray-500 font-mono text-sm">
-                 Znaleziono: <span className="text-white font-bold">{filtered.length}</span>
-            </div>
-        </div>
+        
 
         {/* Grid */}
         <div className="deals-grid">
