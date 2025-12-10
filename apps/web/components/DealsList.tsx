@@ -32,19 +32,14 @@ const DealCard = ({ deal }: { deal: Deal }) => {
     <div className="deal-card">
       
       {/* 1. TYTUŁ + CENA */}
-      <div className="px-6 pt-6 text-center">
-        <div className="flex items-center justify-center mb-1 min-h-[3.5rem]">
-            <h3 className="text-[#ff5500] text-xl font-bold leading-tight group-hover:text-orange-400 transition-colors line-clamp-2">
-            {deal.title}
-            </h3>
-        </div>
-        <div className="flex items-baseline justify-center gap-3">
-            <span className="text-2xl font-bold text-white tracking-tight">{deal.price}</span>
-        </div>
+      <h3 className="card-title">
+          {deal.title}
+      </h3>
+      <div className="card-price">
+          {deal.price}
       </div>
 
       {/* 2. ZDJĘCIE */}
-      {/* Margines górny usunięty w CSS (.deal-image-container), tu kontrolujemy kolejność */}
       <div className="deal-image-container">
           {deal.imgSrc ? (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -62,10 +57,11 @@ const DealCard = ({ deal }: { deal: Deal }) => {
           </span>
       </div>
 
-      {/* 3. ANALIZA AI (Zawsze Robot, Zawsze Zielony) */}
+      {/* 3. ANALIZA AI (Zawsze Robot, Zielony) */}
       <div className="ai-box">
         <div className="ai-box-title">
-            <Bot className="w-4 h-4 mr-2" /> Analiza AI
+            <Bot className="w-4 h-4" />
+            <span>Analiza AI</span>
         </div>
         <p className="text-[14px] leading-relaxed opacity-95 line-clamp-4">
             {deal.reason}
@@ -73,13 +69,13 @@ const DealCard = ({ deal }: { deal: Deal }) => {
       </div>
 
       {/* 4. OPIS */}
-      <div className="px-6 text-gray-400 text-[12px] leading-relaxed line-clamp-2 flex-grow">
+      <div className="card-desc-small">
         {deal.description}
       </div>
 
       {/* 5. PRZYCISK */}
       {/* Dodane marginesy boczne px-10 dla efektu "mniejszy ale wyższy" */}
-      <div className="px-10 mt-auto">
+      <div className="card-footer">
          <a 
             href={deal.link} 
             target="_blank"
@@ -89,7 +85,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
             <ExternalLink className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
          </a>
          
-         <div className="text-right mt-3 text-[10px] text-gray-600 flex justify-center items-center font-medium">
+         <div className="card-date">
             {formattedDate}
          </div>
       </div>
@@ -113,11 +109,14 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
     <div className="min-h-screen bg-[#0a0a0a] pb-20 selection:bg-[#ff5500] selection:text-white">
       
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-[#0a0a0a]/90 border-b border-[#262626] backdrop-blur-xl">
-        <div className="layout-container py-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <header className="site-header">
+        {/* Używamy layout-container (szerokość) + header-inner (padding góra/dół) */}
+        <div className="layout-container header-inner"> 
             
+            {/* Kontener układu (Mobile: kolumna, Desktop: rząd) - zdefiniowany w poprzednim kroku */}
+            <div className="header-content">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-center gap-3">
+            <div className="header-logo">
                 <div className="bg-gradient-to-br from-[#E03E2D] to-[#ff5500] p-2 rounded-xl shadow-lg shadow-orange-900/20">
                     <Bot className="text-white w-6 h-6"/>
                 </div>
@@ -129,7 +128,7 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
             </div>
             
             {/* SEARCH BAR */}
-            <div className="flex-1 w-full flex justify-center">
+            <div className="header-search-wrapper">
                 <div className="search-container"> 
                     <div className="search-icon-wrapper">
                         <Search className="h-5 w-5 text-gray-400 group-focus-within:text-[#ff5500] transition-colors" />
@@ -152,22 +151,17 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
                 </div>
             </div>
 
-            {/* Spacer (po usunięciu LIVE) dla zachowania flex layout */}
-            <div className="flex-shrink-0 w-[50px] hidden md:block"></div>
+            {/* Spacer na desktopie */}
+          <div className="flex-shrink-0 w-[50px] hidden md:block"></div>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="layout-container py-10">
+      <main className="layout-container page-content">
         
         {/* Nagłówek Sekcji */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 gap-4">
-            <div>
-                <h2 className="text-3xl font-bold text-white flex items-center gap-3">
-                    <span className="w-1.5 h-8 bg-gradient-to-b from-[#ff5500] to-[#E03E2D] rounded-full"></span>
-                    Najnowsze okazje
-                </h2>
-            </div>
             <div className="text-gray-500 font-mono text-sm">
                  Znaleziono: <span className="text-white font-bold">{filtered.length}</span>
             </div>
