@@ -58,14 +58,16 @@ const DealCard = ({ deal }: { deal: Deal }) => {
       </div>
 
       {/* 3. ANALIZA AI (Zawsze Robot, Zielony) */}
+      <div className="ai-wrapper">
       <div className="ai-box">
         <div className="ai-box-title">
             <Bot className="w-4 h-4" />
             <span>Analiza AI</span>
         </div>
-        <p className="text-[14px] leading-relaxed opacity-95 line-clamp-4">
+        <p className="text-[14px] leading-relaxed opacity-95">
             {deal.reason}
         </p>
+        </div>
       </div>
 
       {/* 4. OPIS */}

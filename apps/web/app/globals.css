@@ -94,48 +94,87 @@ body {
   }
   .deal-card:hover {
     border-color: #404040;
-    transform: translateY(-2px);
+    
+    /* ZMIANA: Zamiast translateY(-2px) dajemy scale */
+    transform: scale(1.05); /* 1.02 to powiększenie o 2%. Możesz dać 1.03 dla mocniejszego efektu */
+    
+    /* Ważne: Wyciągamy kartę na wierzch, żeby nie była przykryta przez sąsiednie karty */
+    z-index: 10; 
+    
+    /* Opcjonalnie: Mocniejszy cień, żeby karta wydawała się bliżej użytkownika */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  transition: all 0.3s ease-in-out;
+
   }
 
-  /* Sekcja AI - Stały styl (Zielony Glow) */
- .ai-box {
-    margin-left: 1rem;
-    margin-right: 1rem;
-    padding: 0.5rem 0.75rem; /* Lekko zwiększony padding */
-    
-    /* Wygląd podstawowy */
-    background-color: rgba(34, 197, 94, 0.08); 
-    box-shadow: 0 0 25px rgba(34, 197, 94, 0.15); 
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(34, 197, 94, 0.1); /* Subtelna ramka */
-    border-radius: 0.5rem;
-    
-    position: relative;
-    overflow: hidden; /* Ukrywa nadmiar w stanie spoczynku */
-    margin-bottom: 1rem;
-    
-  }
+ 
 
-  /* Stan po najechaniu myszką (HOVER) */
-  .ai-box:hover {
-    
-    /* Rozszerzenie w dół - pozwalamy boxowi urosnąć */
-    height: auto; 
-    overflow: visible;
-    z-index: 10; /* Wyciągamy na wierzch */
+ /* --- MECHANIZM AI (Wersja: Hybrid Relative/Absolute) --- */
 
-    /* Zmieniamy tło na pełne (nieprzezroczyste), żeby tekst był czytelny */
-    background-color: #0f0f0f; 
-    box-shadow: 0 10px 40px -10px rgba(34, 197, 94, 0.3);
-    border-color: rgba(34, 197, 94, 0.3);
-  }
+/* 1. Wrapper - Trzyma miejsce */
+.ai-wrapper {
+  position: relative;
+  /* Ustalamy minimalną wysokość, żeby wrapper trzymał fason */
+  min-height: 6rem;
+  margin: 0 1rem 1rem 1rem;
+  z-index: 20;
+}
 
-  /* KLUCZOWE: Odsłonięcie tekstu po najechaniu na box */
-  /* Musimy nadpisać klasę line-clamp-4 z Tailwinda */
-  .ai-box:hover p {
-    -webkit-line-clamp: unset !important; /* Zdejmij limit linii */
-    display: block !important;            /* Pokaż jako blok tekstu */
-  }
+/* 2. Box właściwy - Domyślnie jest RELATIVE (blokowy) */
+.ai-box {
+  /* FIX: To naprawia wystawanie. Padding będzie liczony "do wewnątrz" */
+  box-sizing: border-box; 
+  
+  position: relative; 
+  width: 100%;
+  height: 100%; 
+  
+  /* Teraz możesz bezpiecznie dać padding, nic nie wybuchnie */
+  padding: 0.5rem 0.75rem; /* Przywróciłem lekkie odstępy góra/dół dla estetyki */
+  
+  background-color: rgba(34, 197, 94, 0.08);
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.15); 
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  border-radius: 0.5rem;
+  
+  transition: all 0.2s ease-in-out;
+  overflow: hidden; 
+}
+
+/* 3. Efekt najechania (Hover) */
+.ai-box:hover {
+  /* Dopiero TERAZ staje się absolutny, żeby wyjść "przed szereg" */
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%; /* Szerokość względem wrappera */
+  
+  height: auto;        
+  min-height: 6rem; /* Żeby nie skurczył się poniżej oryginału */
+  z-index: 50;         
+  
+  background-color: #141414; 
+  border-color: #22c55e;
+  box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+/* 4. Kontrola tekstu */
+.ai-box p {
+  /* STAN SPOCZYNKU: 3 linie */
+  display: -webkit-box;
+  -webkit-line-clamp: 3; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0; 
+}
+
+.ai-box:hover p {
+  /* STAN HOVER: Wszystko */
+  -webkit-line-clamp: unset !important;
+  display: block !important;
+}
   
   .ai-box-title {
   color: var(--accent-green);
@@ -147,7 +186,8 @@ body {
   /* Flexbox settings */
   display: flex;
   align-items: center; /* Wyrównanie w pionie */
-  gap: 0.2rem;         /* Odsunięcie ikony od tekstu (zamiast mr-2 w HTML) */  
+  gap: 0.2rem;         /* Odsunięcie ikony od tekstu (zamiast mr-2 w HTML) */
+  margin-bottom: 0.4rem;  
 }
 
 .ai-box-title span {
@@ -273,7 +313,7 @@ body {
     }
 
    .card-title {
-    padding: 1rem 1rem 0.25rem 1rem; /* Marginesy wewnątrz */
+    padding: 0rem 0.25rem 0rem 0.25rem; /* Marginesy wewnątrz */
     text-align: center;
     font-size: 1.25rem;
     font-weight: 700;
