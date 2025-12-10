@@ -150,10 +150,9 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
               {/* WYSZUKIWARKA */}
               {/* Klasa 'open' steruje szerokością w CSS */}
               <div 
-                  className={`action-btn-base search-wrapper ${isSearchOpen ? 'open' : ''}`}
-                  onClick={() => !isSearchOpen && setIsSearchOpen(true)} >
-                  {/* INPUT */}
-                  <input 
+                 className={`action-btn-base search-wrapper ${isSearchOpen ? 'open' : ''} ${search.length > 0 ? 'has-value' : ''}`}
+            onClick={() => !isSearchOpen && setIsSearchOpen(true)}>
+                <input
                       ref={searchInputRef}
                       type="text" 
                       placeholder="Szukaj..." 
@@ -161,26 +160,41 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
                       value={search}
                       onChange={e => setSearch(e.target.value)}
                       onKeyDown={(e) => e.key === 'Escape' && closeSearch()}
+
+                      onBlur={() => {
+                        // Sprawdzamy szerokość ekranu (768px to standardowy breakpoint Tailwind 'md')
+                        const isMobile = window.innerWidth < 768;
+                        
+                        // Logika:
+                        // 1. Jeśli to mobile -> Zamykamy zawsze (żeby nie zasłaniać ekranu)
+                        // 2. Jeśli to desktop -> Zamykamy TYLKO wtedy, gdy pole jest puste
+                        if (isMobile || search.length === 0) {
+                            setIsSearchOpen(false);
+                        }
+                        // W przeciwnym razie (Desktop + Treść) -> Nie robimy nic, zostaje otwarty.
+                    }}
                   />
 
-                  {/* LUPA (Widoczna gdy zamknięte) */}
-                  {!isSearchOpen && (
+                  {/* 2. IKONA STERUJĄCA (Logika Wymienna) */}
+                  {/* Pokazujemy X TYLKO wtedy, gdy jest OTWARTY ORAZ ma WPISANY TEKST */}
+                  {isSearchOpen && search.length > 0 ? (
+                      <button 
+                          className="search-close-btn"
+                          onMouseDown={(e) => e.preventDefault()} // Zapobiega utracie focusa z inputa
+                          onClick={(e) => {
+                              e.stopPropagation(); 
+                              setSearch('');   // 1. Czyści tekst
+                              // Opcjonalnie: Utrzymuje focus, żeby user mógł pisać od nowa bez klikania
+                              searchInputRef.current?.focus(); 
+                          }}
+                      >
+                          <X className="w-5 h-5" />
+                      </button>
+                  ) : (
+                      // W każdym innym przypadku (Zamknięty LUB Pusty) -> Pokaż Lupę
                       <div className="search-icon-trigger">
                           <Search className="w-5 h-5" />
                       </div>
-                  )}
-
-                  {/* IKONA X (Widoczna gdy otwarte) */}
-                  {isSearchOpen && (
-                      <button 
-                          className="search-close-btn"
-                          onClick={(e) => {
-                              e.stopPropagation(); // Żeby nie triggerowało onClick rodzica
-                              closeSearch();
-                          }}
-                      >
-                          <X className="w-4 h-4" />
-                      </button>
                   )}
               </div>
 
@@ -213,12 +227,14 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
         </div>
 
         {filtered.length === 0 && (
-            <div className="py-32 text-center border border-dashed border-[#333] rounded-3xl bg-[#141414]/50">
-                <Search className="w-16 h-16 mx-auto text-gray-700 mb-4" />
-                <p className="text-gray-400 text-lg font-medium">Brak wyników dla &quot;{search}&quot;</p>
-                <button onClick={() => setSearch('')} className="text-[#ff5500] text-sm mt-3 hover:text-white transition-colors border-b border-[#ff5500]/30 hover:border-[#ff5500] pb-0.5">
-                    Wyczyść kryteria wyszukiwania
-                </button>
+            <div className="flex flex-col items-center justify-center py-40 animate-in fade-in zoom-in duration-500">
+                <div>
+                     <Search className="w-8 h-8" strokeWidth={2} />
+                </div>
+                
+                <p className="text-gray-600 font-medium text-xs tracking-[0.2em] uppercase">
+                    Brak wyników
+                </p>
             </div>
         )}
       </main>

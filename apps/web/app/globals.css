@@ -365,7 +365,8 @@ body {
 }
 
 .action-btn-base:hover,
-.search-wrapper.open {
+.search-wrapper.open,
+.search-wrapper.has-value {
   border-color: var(--accent-orange);
   box-shadow: 0 0 0 1px var(--accent-orange);
   color: white;
@@ -390,12 +391,16 @@ body {
   flex-grow: 0;
   flex-shrink: 0; /* Ważne: nie daj się ścisnąć */
 
-  /* ANIMACJA: */
-  /* Usunąłem 'width' z transition, bo to powodowało skok */
-  /* Animujemy flex-grow (wypełnianie) i max-width (limit) */
-  transition: flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.3s, box-shadow 0.3s;
+  /* KLUCZOWA ZMIANA TUTAJ: */
+  /* Dodajemy 'width' do listy animowanych cech. */
+  /* Dzięki temu Desktop (który używa width: 18rem) będzie się animował płynnie. */
+  /* Mobile (który używa width: auto) zignoruje width i użyje max-width/flex-grow. */
+  transition: 
+      flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+      max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.5s cubic-bezier(0.4, 0, 0.2, 1), /* <--- TO NAPRAWIA DESKTOP */
+      border-color 0.3s, 
+      box-shadow 0.3s;
 }
 
 /* Otwarta szukajka (Mobile) */
@@ -444,16 +449,27 @@ transition: opacity 0.4s ease 0.1s;
 
 .search-close-btn {
   position: absolute;
-  right: 0.5rem;
+  right: 0;       /* ZMIANA: 0 zamiast 0.5rem. Musi być w tym samym miejscu co lupa */
   top: 0;
   height: 100%;
-  width: 2rem;
+  width: 2.6rem;  /* Identyczna strefa kliknięcia jak lupy */
+  
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6b7280;
-  z-index: 20;
+  
+  background: transparent; /* FIX: Usuwamy brzydkie tło */
+  border: none;            /* FIX: Usuwamy ramki */
+  outline: none;
+  
+  color: #9ca3af; /* text-gray-400 - taki sam startowy kolor jak lupa */
+  z-index: 30;    /* Wyższy index, żeby na pewno dało się kliknąć */
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.search-close-btn:hover {
+  color: white; /* Tylko kolor ikony się zmienia na hover */
 }
 
 /* 4. RESULTS BUTTON (Drugi w kolejności) */
@@ -478,7 +494,7 @@ transition: opacity 0.4s ease 0.1s;
   opacity: 0;
   
   /* EFEKT 1: Przesunięcie w prawo */
-  transform: translateX(50px); 
+  transform: translateX(20px); 
   
   /* EFEKT 2: Zwalnianie miejsca dla szukajki */
   max-width: 0; 
