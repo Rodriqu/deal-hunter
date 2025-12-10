@@ -29,10 +29,15 @@ const DealCard = ({ deal }: { deal: Deal }) => {
   }).format(new Date(deal.pubDate));
 
   return (
-    <div className="deal-card">
+    <div className="deal-card group">
       
       {/* 1. TYTUŁ + CENA */}
       <h3 className="card-title">
+          {/* Link jest teraz warstwą na wierzchu całego h3 */}
+          <a href={deal.link} target="_blank" rel="noopener noreferrer" className="full-cover-link">
+            <span className="sr-only">Przejdź do oferty</span> {/* Dostępność */}
+          </a>
+          {/* Tekst jest pod spodem wizualnie, ale link na wierzchu wyłapuje kliknięcia */}
           {deal.title}
       </h3>
       <div className="card-price">
@@ -41,20 +46,19 @@ const DealCard = ({ deal }: { deal: Deal }) => {
 
       {/* 2. ZDJĘCIE */}
       <div className="deal-image-container">
-          {deal.imgSrc ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img 
-                src={deal.imgSrc} 
-                alt={deal.title} 
-                className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110" 
-            />
-          ) : (
-            <Tag className="text-gray-300 w-16 h-16" />
-          )}
+          {/* Tutaj też link przykrywa całe białe tło */}
+          <a href={deal.link} target="_blank" rel="noopener noreferrer" className="full-cover-link" />
           
-          <span className="absolute top-3 right-3 text-[10px] bg-gray-100/90 text-gray-800 px-2.5 py-1 rounded-md font-bold border border-gray-200 shadow-sm backdrop-blur-sm">
-            {deal.source}
-          </span>
+          {deal.imgSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img 
+                    src={deal.imgSrc} 
+                    alt={deal.title} 
+                    className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110 relative z-0" 
+                />
+            ) : (
+                <Tag className="text-gray-300 w-16 h-16 relative z-0" />
+            )}
       </div>
 
       {/* 3. ANALIZA AI (Zawsze Robot, Zielony) */}
@@ -87,8 +91,14 @@ const DealCard = ({ deal }: { deal: Deal }) => {
             <ExternalLink className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
          </a>
          
-         <div className="card-date">
-            {formattedDate}
+         {/* Nowy układ: Source lewo | Data prawo */}
+         <div className="card-meta-row">
+            <span className="card-meta-item">
+                {deal.source}
+            </span>
+            <span className="card-meta-item">
+                {formattedDate}
+            </span>
          </div>
       </div>
     </div>
