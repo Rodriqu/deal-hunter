@@ -41,9 +41,8 @@ body {
 
 .header-content {
     display: flex;
-    flex-direction: column; /* Mobile: jedno pod drugim */
+    flex-direction: row; /* Mobile: jedno pod drugim */
     align-items: center;    /* Mobile: wyśrodkowanie dzieci */
-    gap: 1rem;
     width: 100%;
   }
 
@@ -63,7 +62,7 @@ body {
 
   /* Wewnętrzny kontener nagłówka (zastępuje py-4) */
 .header-inner {
-  padding-top: 1rem;
+  padding-top: 0.5rem;
   padding-bottom: 1rem;
 }
 
@@ -196,19 +195,20 @@ body {
 }
 
   .deal-image-container {
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
-    background-color: white;
-    border-radius: 0.75rem;
-    height: 8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    position: relative;
-    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-    margin-bottom:1.25rem;
-  }
+  margin-left: 1.5rem;
+  margin-right: 1.5rem;
+  background-color: white;
+  border-radius: 0.75rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative; /* Ważne dla pozycjonowania linku */
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.25rem;
+  transition: transform 0.3s ease; /* Płynność */
+}
 
   .deal-image-container img {
     max-height: 100%; /* Obrazek nie może być wyższy niż kontener */
@@ -248,83 +248,70 @@ body {
   /* --- STOPKA KARTY (Przycisk + Data) --- */
 
 .card-footer {
-  margin-top: auto;       /* Dopycha stopkę do samego dołu karty */
-  padding: 0 1.5rem 1rem 1.5rem; /* Marginesy wewnętrzne: Góra, Prawa, Dół, Lewa */
-  /* Zmieniając 1.5rem na np. 2rem, odsuniesz wszystko od boków */
+  margin-top: auto;       
+  padding: 0 1.5rem 1rem 1.5rem; 
 }
 
-.card-date {
-  font-size: 0.65rem;     /* Mały, dyskretny tekst */
-  color: #6b7280;         /* Szary kolor */
-  font-weight: 500;
-  margin-top: 0.75rem;    /* Odstęp daty od przycisku */
-  
-  /* POZYCJONOWANIE DATY */
+/* Nowy kontener na Source (lewo) i Datę (prawo) */
+.card-meta-row {
   display: flex;
-  justify-content: center;
-  
-  /* ODSUNIĘCIE OD KRAWĘDZI PRAWEJ */
-  /* Jeśli chcesz odsunąć datę bardziej od prawej krawędzi niż przycisk, zwiększ to: */
-  margin-right: 0.25rem;  
+  justify-content: space-between; /* Kluczowe: rozpycha na boki */
+  align-items: center;
+  margin-top: 0.75rem; /* Odstęp od przycisku */
+  width: 100%;
 }
 
- .header-search-wrapper {
-  /* MOBILE: Pełna szerokość, ale bez wymuszania marginesów (używamy gap w flexboxie) */
-  width: 100%;
-  position: relative;
-  /* Zabezpieczenie przed wychodzeniem poza ekran na małych iPhone'ach */
-  max-width: 100%; 
+/* Wspólny styl dla Daty i Źródła */
+.card-meta-item {
+  font-size: 0.65rem;     
+  color: #525252;         /* Ciemniejszy szary dla czytelności */
+  font-weight: 600;       
+  text-transform: uppercase; /* Wygląda bardziej "profesjonalnie" jako etykieta */
+  letter-spacing: 0.05em;
 }
 
 
 /* Sam input wewnątrz - upewniamy się, że box-sizing jest ok */
-.search-container {
-  position: relative;
-  width: 100%;
-  display: flex; /* Pomaga w równym ułożeniu inputa */
-}
-  .search-input {
-    display: block;
-    width: 100%;
-    padding-left: 2.75rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    background-color: #1f1f1f;
-    border: 1px solid #333;
-    border-radius: 9999px;
-    color: white;
-    font-size: 0.875rem;
-    outline: none;
-    transition: all 150ms;
-  }
-  .search-input:focus {
-    border-color: var(--accent-orange);
-    box-shadow: 0 0 0 1px var(--accent-orange);
-  }
-  .search-icon-wrapper {
-    position: absolute;
-    left: 1rem;           /* Odległość od lewej krawędzi */
-    top: 50%;             /* Ustawia górę elementu na 50% wysokości rodzica */
-    transform: translateY(-50%); /* Cofa element o połowę jego wysokości w górę - to centruje idealnie */
-    pointer-events: none; /* Kliknięcie w lupę przeniesie kursor do inputa pod spodem */
-    color: #9ca3af;       /* Kolor szary (text-gray-400) */
-    display: flex;        /* Zapewnia, że sama ikona SVG jest wycentrowana w wrapperze */
-    }
 
-   .card-title {
-    padding: 0rem 0.25rem 0rem 0.25rem; /* Marginesy wewnątrz */
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: #ff5500;
-    /* Obcięcie do 2 linii */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+
+ .card-title {
+  position: relative; /* Ważne dla linku */
+  padding: 0 0.25rem; 
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ff5500;
+  
+  /* Obcięcie do 2 linii */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  
+  transition: all 0.3s ease;
+}
+
+  .card-title a {
+  text-decoration: none;
+  color: inherit; /* Dziedziczy kolor (pomarańczowy) */
+  transition: color 0.2s;
+}
+
+.group:hover .card-title:hover {
+  text-shadow: 0 0 15px rgba(255, 85, 0, 0.6), 0 0 5px rgba(255, 85, 0, 0.3);
+  /* Kolor tekstu zostaje pomarańczowy, dochodzi tylko blask */
+}
+
+.full-cover-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  /* display: flex; align-items: center; justify-content: center; -> to opcjonalne */
+}
 
   /* Cena */
   .card-price {
@@ -378,17 +365,211 @@ body {
   margin-top:5px;
 }
 
+/* --- HEADER ACTIONS (CLEAN CSS) --- */
+
+.header-actions-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Dosuń do prawej */
+  gap: 0.5rem; /* Odstęp między przyciskami */
+  height: 3rem;
+  position: relative;
+  width: 100%; /* Mobile: pełna szerokość */
+  overflow: hidden;
+}
+
+/* 2. BAZA PRZYCISKÓW */
+.action-btn-base {
+  height: 2.6rem; 
+  background-color: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 9999px; 
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  color: #9ca3af; 
+  box-sizing: border-box;
+}
+
+.action-btn-base:hover,
+.search-wrapper.open,
+.search-wrapper.has-value {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 1px var(--accent-orange);
+  color: white;
+}
+
+/* 3. SEARCH WRAPPER (Pierwszy w kolejności) */
+.search-wrapper {
+  /* Baza (zamknięty) */
+  width: 2.6rem; 
+  /* Zamiast width w transition, używamy max-width do kontroli animacji */
+  max-width: 2.6rem; 
+  
+  justify-content: flex-end; 
+  position: relative;
+  cursor: pointer;
+  z-index: 20;
+  
+  /* Twój wymóg: */
+  margin-left: 1rem;
+  
+  /* Flex settings */
+  flex-grow: 0;
+  flex-shrink: 0; /* Ważne: nie daj się ścisnąć */
+
+  /* KLUCZOWA ZMIANA TUTAJ: */
+  /* Dodajemy 'width' do listy animowanych cech. */
+  /* Dzięki temu Desktop (który używa width: 18rem) będzie się animował płynnie. */
+  /* Mobile (który używa width: auto) zignoruje width i użyje max-width/flex-grow. */
+  transition: 
+      flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+      max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.5s cubic-bezier(0.4, 0, 0.2, 1), /* <--- TO NAPRAWIA DESKTOP */
+      border-color 0.3s, 
+      box-shadow 0.3s;
+}
+
+/* Otwarta szukajka (Mobile) */
+.search-wrapper.open {
+  /* Zamiast width: auto (co psuje animację), dajemy duży max-width */
+  max-width: 100%; 
+  flex-grow: 1;      
+  
+  cursor: text;
+  background-color: #1f1f1f;
+  
+  /* Margines zostaje, jak chciałeś */
+  margin-left: 1rem;
+}
+
+.search-input-field {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding-left: 1rem; 
+  padding-right: 2.5rem; 
+  opacity: 0;
+  pointer-events: none;
+transition: opacity 0.4s ease 0.1s;
+}
+
+.search-wrapper.open .search-input-field {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Ikony Search */
+.search-icon-trigger {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2.6rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-close-btn {
+  position: absolute;
+  right: 0;       /* ZMIANA: 0 zamiast 0.5rem. Musi być w tym samym miejscu co lupa */
+  top: 0;
+  height: 100%;
+  width: 2.6rem;  /* Identyczna strefa kliknięcia jak lupy */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background: transparent; /* FIX: Usuwamy brzydkie tło */
+  border: none;            /* FIX: Usuwamy ramki */
+  outline: none;
+  
+  color: #9ca3af; /* text-gray-400 - taki sam startowy kolor jak lupa */
+  z-index: 30;    /* Wyższy index, żeby na pewno dało się kliknąć */
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.search-close-btn:hover {
+  color: white; /* Tylko kolor ikony się zmienia na hover */
+}
+
+/* 4. RESULTS BUTTON (Drugi w kolejności) */
+.results-btn-wrapper {
+  /* Domyślny stan (widoczny) */
+  opacity: 1;
+  transform: translateX(0);
+  
+  /* Musimy ograniczyć max-width, żeby móc to animować do zera. 
+     200px wystarczy z zapasem na treść "Wyniki | 34" */
+  max-width: 200px; 
+  
+  /* Płynne przejścia dla wszystkich właściwości */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  overflow: hidden; /* Żeby tekst nie wystawał, jak zwężamy przycisk */
+  white-space: nowrap; /* Tekst w jednej linii */
+}
+
+/* Stan ukrycia (tylko Mobile - domyślnie) */
+.results-btn-wrapper.hidden-state {
+  opacity: 0;
+  
+  /* EFEKT 1: Przesunięcie w prawo */
+  transform: translateX(20px); 
+  
+  /* EFEKT 2: Zwalnianie miejsca dla szukajki */
+  max-width: 0; 
+  
+  /* Usuwamy też padding/margin, żeby zniknął całkowicie */
+  margin: 0; 
+  padding: 0;
+}
+
+.results-content {
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* Kiedy wrapper ma padding:0, musimy upewnić się, że button w środku nie robi bałaganu */
+  min-width: max-content;
+}
+
 @media (min-width: 768px) {
-  .header-search-wrapper {
-    /* DESKTOP: Flex layout i centrowanie */
-    flex: 1;
-    max-width: 600px;
-    width: 100%;
-    
-    /* Centrowanie wrappera */
+
+  .header-actions-container {
+    width: auto;
     margin-left: auto;
-    margin-right: auto;
+    gap: 0.75rem; /* Nieco większy odstęp na desktopie */
   }
+
+  .search-wrapper.open {
+    flex-grow: 0; /* Resetujemy flex-grow */
+    width: 18rem; /* Sztywna szerokość */
+  }
+
+  /* Nadpisujemy chowanie wyników! */
+  .results-btn-wrapper.hidden-state {
+    opacity: 1 !important;
+    transform: none !important;
+    max-width: 200px !important; /* Przywracamy szerokość */
+    display: block !important;
+    margin: 0 !important; /* Ewentualne korekty marginesów */
+  }
+
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between; /* Rozrzuca elementy na boki */
+    align-items: center;
+  }
+
+
 
   .header-logo {
     width: auto;              /* Logo zajmuje tylko tyle miejsca ile musi */
@@ -404,5 +585,12 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
     
     /* Opcjonalnie: ograniczenie maksymalnej szerokości siatki, jeśli nie chcesz, by karty były gigantyczne na 4k */
+  }
+
+   .header-results {
+    margin-top: 0;
+    min-width: 80px; /* Rezerwuje miejsce, żeby układ nie skakał przy zmianie cyfr */
+    justify-content: flex-end; /* Dopycha tekst do prawej krawędzi kontenera */
+    text-align: right;
   }
 }
