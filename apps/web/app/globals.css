@@ -41,9 +41,8 @@ body {
 
 .header-content {
     display: flex;
-    flex-direction: column; /* Mobile: jedno pod drugim */
+    flex-direction: row; /* Mobile: jedno pod drugim */
     align-items: center;    /* Mobile: wyśrodkowanie dzieci */
-    gap: 1rem;
     width: 100%;
   }
 
@@ -63,7 +62,7 @@ body {
 
   /* Wewnętrzny kontener nagłówka (zastępuje py-4) */
 .header-inner {
-  padding-top: 1rem;
+  padding-top: 0.5rem;
   padding-bottom: 1rem;
 }
 
@@ -268,49 +267,9 @@ body {
   margin-right: 0.25rem;  
 }
 
- .header-search-wrapper {
-  /* MOBILE: Pełna szerokość, ale bez wymuszania marginesów (używamy gap w flexboxie) */
-  width: 100%;
-  position: relative;
-  /* Zabezpieczenie przed wychodzeniem poza ekran na małych iPhone'ach */
-  max-width: 100%; 
-}
-
 
 /* Sam input wewnątrz - upewniamy się, że box-sizing jest ok */
-.search-container {
-  position: relative;
-  width: 100%;
-  display: flex; /* Pomaga w równym ułożeniu inputa */
-}
-  .search-input {
-    display: block;
-    width: 100%;
-    padding-left: 2.75rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    background-color: #1f1f1f;
-    border: 1px solid #333;
-    border-radius: 9999px;
-    color: white;
-    font-size: 0.875rem;
-    outline: none;
-    transition: all 150ms;
-  }
-  .search-input:focus {
-    border-color: var(--accent-orange);
-    box-shadow: 0 0 0 1px var(--accent-orange);
-  }
-  .search-icon-wrapper {
-    position: absolute;
-    left: 1rem;           /* Odległość od lewej krawędzi */
-    top: 50%;             /* Ustawia górę elementu na 50% wysokości rodzica */
-    transform: translateY(-50%); /* Cofa element o połowę jego wysokości w górę - to centruje idealnie */
-    pointer-events: none; /* Kliknięcie w lupę przeniesie kursor do inputa pod spodem */
-    color: #9ca3af;       /* Kolor szary (text-gray-400) */
-    display: flex;        /* Zapewnia, że sama ikona SVG jest wycentrowana w wrapperze */
-    }
+
 
    .card-title {
     padding: 0rem 0.25rem 0rem 0.25rem; /* Marginesy wewnątrz */
@@ -378,42 +337,195 @@ body {
   margin-top:5px;
 }
 
-.header-results {
-  /* Pozycjonowanie tekstu */
+/* --- HEADER ACTIONS (CLEAN CSS) --- */
+
+.header-actions-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Dosuń do prawej */
+  gap: 0.5rem; /* Odstęp między przyciskami */
+  height: 3rem;
+  position: relative;
+  width: 100%; /* Mobile: pełna szerokość */
+  overflow: hidden;
+}
+
+/* 2. BAZA PRZYCISKÓW */
+.action-btn-base {
+  height: 2.6rem; 
+  background-color: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 9999px; 
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  color: #9ca3af; 
+  box-sizing: border-box;
+}
+
+.action-btn-base:hover,
+.search-wrapper.open {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 1px var(--accent-orange);
+  color: white;
+}
+
+/* 3. SEARCH WRAPPER (Pierwszy w kolejności) */
+.search-wrapper {
+  /* Baza (zamknięty) */
+  width: 2.6rem; 
+  /* Zamiast width w transition, używamy max-width do kontroli animacji */
+  max-width: 2.6rem; 
+  
+  justify-content: flex-end; 
+  position: relative;
+  cursor: pointer;
+  z-index: 20;
+  
+  /* Twój wymóg: */
+  margin-left: 1rem;
+  
+  /* Flex settings */
+  flex-grow: 0;
+  flex-shrink: 0; /* Ważne: nie daj się ścisnąć */
+
+  /* ANIMACJA: */
+  /* Usunąłem 'width' z transition, bo to powodowało skok */
+  /* Animujemy flex-grow (wypełnianie) i max-width (limit) */
+  transition: flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Otwarta szukajka (Mobile) */
+.search-wrapper.open {
+  /* Zamiast width: auto (co psuje animację), dajemy duży max-width */
+  max-width: 100%; 
+  flex-grow: 1;      
+  
+  cursor: text;
+  background-color: #1f1f1f;
+  
+  /* Margines zostaje, jak chciałeś */
+  margin-left: 1rem;
+}
+
+.search-input-field {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding-left: 1rem; 
+  padding-right: 2.5rem; 
+  opacity: 0;
+  pointer-events: none;
+transition: opacity 0.4s ease 0.1s;
+}
+
+.search-wrapper.open .search-input-field {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Ikony Search */
+.search-icon-trigger {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2.6rem; 
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.search-close-btn {
+  position: absolute;
+  right: 0.5rem;
+  top: 0;
+  height: 100%;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* 4. RESULTS BUTTON (Drugi w kolejności) */
+.results-btn-wrapper {
+  /* Domyślny stan (widoczny) */
+  opacity: 1;
+  transform: translateX(0);
   
-  /* Wygląd: Mały, szary tekst */
-  color: #6b7280; /* Bardzo ciemny szary, żeby nie rzucał się w oczy. Jeśli za ciemny, daj #737373 */
-  font-size: 1rem; 
-  font-weight: 500;
-  letter-spacing: 0.02em; /* Lekki odstęp liter dla czytelności małego druku */
+  /* Musimy ograniczyć max-width, żeby móc to animować do zera. 
+     200px wystarczy z zapasem na treść "Wyniki | 34" */
+  max-width: 200px; 
   
-  /* Usuwamy tła i ramki z poprzedniej wersji */
-  background-color: transparent;
-  border: none;
+  /* Płynne przejścia dla wszystkich właściwości */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  overflow: hidden; /* Żeby tekst nie wystawał, jak zwężamy przycisk */
+  white-space: nowrap; /* Tekst w jednej linii */
+}
+
+/* Stan ukrycia (tylko Mobile - domyślnie) */
+.results-btn-wrapper.hidden-state {
+  opacity: 0;
+  
+  /* EFEKT 1: Przesunięcie w prawo */
+  transform: translateX(50px); 
+  
+  /* EFEKT 2: Zwalnianie miejsca dla szukajki */
+  max-width: 0; 
+  
+  /* Usuwamy też padding/margin, żeby zniknął całkowicie */
+  margin: 0; 
   padding: 0;
-  
-  /* Na mobile: */
-  margin-top: -0.5rem; /* Lekko podciągamy do góry pod wyszukiwarkę na mobile */
-  width: auto; 
+}
+
+.results-content {
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* Kiedy wrapper ma padding:0, musimy upewnić się, że button w środku nie robi bałaganu */
+  min-width: max-content;
 }
 
 @media (min-width: 768px) {
+
+  .header-actions-container {
+    width: auto;
+    margin-left: auto;
+    gap: 0.75rem; /* Nieco większy odstęp na desktopie */
+  }
+
+  .search-wrapper.open {
+    flex-grow: 0; /* Resetujemy flex-grow */
+    width: 18rem; /* Sztywna szerokość */
+  }
+
+  /* Nadpisujemy chowanie wyników! */
+  .results-btn-wrapper.hidden-state {
+    opacity: 1 !important;
+    transform: none !important;
+    max-width: 200px !important; /* Przywracamy szerokość */
+    display: block !important;
+    margin: 0 !important; /* Ewentualne korekty marginesów */
+  }
+
   .header-content {
     flex-direction: row;
     justify-content: space-between; /* Rozrzuca elementy na boki */
     align-items: center;
   }
 
-  /* Dzięki temu szukajka będzie idealnie na środku */
-  .header-search-wrapper {
-    position: absolute; /* Wyrywamy z przepływu, żeby wycentrować idealnie */
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 500px; /* Nieco węższa na desktop dla estetyki */
-  }
+
 
   .header-logo {
     width: auto;              /* Logo zajmuje tylko tyle miejsca ile musi */

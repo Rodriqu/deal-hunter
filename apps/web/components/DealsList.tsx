@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
-  Bot, Search, X, ExternalLink, Tag
+  Bot, Search, X, ExternalLink, Tag, SlidersHorizontal
 } from 'lucide-react';
 
 // ----------------------------------------------------
@@ -100,65 +100,105 @@ const DealCard = ({ deal }: { deal: Deal }) => {
 // ----------------------------------------------------
 export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
   const [search, setSearch] = useState('');
-  
-  // LOGIKA FILTROWANIA (LOKALNA)
+  const [isSearchOpen, setIsSearchOpen] = useState(false); // NOWY STAN
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // LOGIKA FILTROWANIA
   const filtered = useMemo(() => initialDeals.filter(d => 
     d.title.toLowerCase().includes(search.toLowerCase()) || 
     d.description?.toLowerCase().includes(search.toLowerCase())
   ), [search, initialDeals]);
 
+  // Efekt: Focus na input po otwarciu
+  useEffect(() => {
+    if (isSearchOpen && searchInputRef.current) {
+        searchInputRef.current.focus();
+    }
+  }, [isSearchOpen]);
+
+  // Funkcja zamykająca
+  const closeSearch = () => {
+    setSearch('');
+    setIsSearchOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] pb-20 selection:bg-[#ff5500] selection:text-white">
       
-      {/* Header */}
-      <header className="site-header">
-        {/* Używamy layout-container (szerokość) + header-inner (padding góra/dół) */}
-        <div className="layout-container header-inner"> 
-            
-            {/* Kontener układu (Mobile: kolumna, Desktop: rząd) - zdefiniowany w poprzednim kroku */}
-            <div className="header-content">
-            {/* Logo */}
-            <div className="header-logo">
-                <div className="bg-gradient-to-br from-[#E03E2D] to-[#ff5500] p-2 rounded-xl shadow-lg shadow-orange-900/20">
-                    <Bot className="text-white w-6 h-6"/>
-                </div>
-                <div>
-                    <h1 className="text-white font-bold text-xl tracking-tight leading-none">
-                        DealHunter<span className="text-[#ff5500]">AI</span>
-                    </h1>
-                </div>
-            </div>
-            
-            {/* SEARCH BAR */}
-            <div className="header-search-wrapper">
-                <div className="search-container"> 
-                    <div className="search-icon-wrapper">
-                        <Search className="h-5 w-5 text-gray-400 group-focus-within:text-[#ff5500] transition-colors" />
-                    </div>
-                    <input 
+      {/* HEADER */}
+<header className="site-header">
+  <div className="layout-container header-inner"> 
+      
+      <div className="header-content">
+          {/* 1. LOGO (Bez zmian) */}
+          <div className="header-logo">
+              <div className="bg-gradient-to-br from-[#E03E2D] to-[#ff5500] p-2 rounded-xl shadow-lg shadow-orange-900/20">
+                  <Bot className="text-white w-6 h-6"/>
+              </div>
+              <div>
+                  <h1 className="text-white font-bold text-xl tracking-tight leading-none">
+                      DealHunter<span className="text-[#ff5500]">AI</span>
+                  </h1>
+              </div>
+          </div>
+          
+          {/* 2. ACTIONS CONTAINER (Czyste klasy) */}
+          <div className="header-actions-container">
+              
+              
+
+              {/* WYSZUKIWARKA */}
+              {/* Klasa 'open' steruje szerokością w CSS */}
+              <div 
+                  className={`action-btn-base search-wrapper ${isSearchOpen ? 'open' : ''}`}
+                  onClick={() => !isSearchOpen && setIsSearchOpen(true)} >
+                  {/* INPUT */}
+                  <input 
+                      ref={searchInputRef}
                       type="text" 
-                      placeholder="Szukaj okazji..." 
-                      className="search-input"
+                      placeholder="Szukaj..." 
+                      className="search-input-field"
                       value={search}
                       onChange={e => setSearch(e.target.value)}
-                    />
-                    {search && (
-                        <button 
-                            onClick={() => setSearch('')}
-                            className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 hover:text-white transition-colors"
-                        >
-                            <X className="h-5 w-5" />
-                        </button>
-                    )}
-                </div>
-            </div>
+                      onKeyDown={(e) => e.key === 'Escape' && closeSearch()}
+                  />
 
-            <div className="header-results">
-                   <span>Wyniki: {filtered.length}</span>
-                </div>
+                  {/* LUPA (Widoczna gdy zamknięte) */}
+                  {!isSearchOpen && (
+                      <div className="search-icon-trigger">
+                          <Search className="w-5 h-5" />
+                      </div>
+                  )}
+
+                  {/* IKONA X (Widoczna gdy otwarte) */}
+                  {isSearchOpen && (
+                      <button 
+                          className="search-close-btn"
+                          onClick={(e) => {
+                              e.stopPropagation(); // Żeby nie triggerowało onClick rodzica
+                              closeSearch();
+                          }}
+                      >
+                          <X className="w-4 h-4" />
+                      </button>
+                  )}
+              </div>
+
+              {/* PRZYCISK WYNIKI */}
+              {/* Klasa 'hidden-state' jest dodawana warunkowo przez React */}
+              <div className={`results-btn-wrapper ${isSearchOpen ? 'hidden-state' : ''}`}>
+                  <button className="action-btn-base results-content group">
+                      <SlidersHorizontal className="w-4 h-4 group-hover:text-[#ff5500] transition-colors" />
+                      <span className="font-mono text-sm text-gray-500 group-hover:text-gray-300">
+                          {filtered.length}
+                      </span>
+                  </button>
+              </div>
+
           </div>
-        </div>
-      </header>
+      </div>
+  </div>
+</header>
 
       {/* Main Content */}
       <main className="layout-container page-content">
