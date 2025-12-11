@@ -37,8 +37,8 @@ const DealCard = ({ deal }: { deal: Deal }) => {
           <a href={deal.link} target="_blank" rel="noopener noreferrer" className="full-cover-link">
             <span className="sr-only">Przejdź do oferty</span> {/* Dostępność */}
           </a>
-          {/* Tekst jest pod spodem wizualnie, ale link na wierzchu wyłapuje kliknięcia */}
-          {deal.title}
+          {/* Tekst jest teraz wewnątrz spana, aby umożliwić elastyczne centrowanie i przycinanie */}
+          <span className="card-title-text">{deal.title}</span>
       </h3>
       <div className="card-price">
           {deal.price}
