@@ -99,7 +99,7 @@ export async function POST(req: Request) {
 
     // 3. Cache Invalidation 
     if (insertedCount > 0) {
-      revalidateTag('news', { expire: 0 });
+      revalidateTag('news');
     }
 
     const result: IngestResult = {
