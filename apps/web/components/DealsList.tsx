@@ -68,7 +68,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
             <Bot className="w-4 h-4" />
             <span>Analiza AI</span>
         </div>
-        <p className="text-[14px] leading-relaxed opacity-95">
+        <p className="ai-box-text">
             {deal.reason}
         </p>
         </div>
@@ -133,7 +133,7 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] pb-20 selection:bg-[#ff5500] selection:text-white">
+    <div className="min-h-screen pb-20">
       
       {/* HEADER */}
 <header className="site-header">
@@ -143,10 +143,10 @@ export default function DealsList({ initialDeals }: { initialDeals: Deal[] }) {
           {/* 1. LOGO (Bez zmian) */}
           <div className="header-logo">
               <div className="bg-gradient-to-br from-[#E03E2D] to-[#ff5500] p-2 rounded-xl shadow-lg shadow-orange-900/20">
-                  <Bot className="text-white w-6 h-6"/>
+                  <Bot className="w-6 h-6"/>
               </div>
               <div>
-                  <h1 className="text-white font-bold text-xl tracking-tight leading-none">
+                  <h1 className="font-bold text-xl tracking-tight leading-none">
                       DealHunter<span className="text-[#ff5500]">AI</span>
                   </h1>
               </div>
