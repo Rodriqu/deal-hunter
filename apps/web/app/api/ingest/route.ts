@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
-import { revalidateTag } from 'next/cache';
+import { revalidateTag, revalidatePath } from 'next/cache';
 
 // --- TYPY DANYCH ---
 
@@ -99,7 +99,8 @@ export async function POST(req: Request) {
 
     // 3. Cache Invalidation 
     if (insertedCount > 0) {
-      revalidateTag('news');
+      //revalidateTag('news', { expire: 0 }); lub as any
+      revalidatePath('/', 'page');
     }
 
     const result: IngestResult = {
