@@ -8,7 +8,7 @@
   --accent-red: #E03E2D;
   --accent-red-hover: #c62828;
   --accent-orange: #ff5500;
-  --accent-green: #22c55e; /* Nowy kolor bazowy dla AI */
+  --accent-green: #22c55e;
 }
 
 body {
@@ -28,11 +28,10 @@ body {
 @layer components {
 
   .site-header {
-  position: relative; /* ZMIANA: Zamiast sticky. Teraz nagłówek przewija się razem ze stroną */
+  position: relative;
   width: 100%;
   z-index: 40;
   
-  /* Zachowujemy wygląd (tło/rozmycie), choć przy relative jest to mniej widoczne */
   background-color: rgba(10, 10, 10, 0.9);
   backdrop-filter: blur(24px); 
   -webkit-backdrop-filter: blur(24px);
@@ -41,8 +40,8 @@ body {
 
 .header-content {
     display: flex;
-    flex-direction: row; /* Mobile: jedno pod drugim */
-    align-items: center;    /* Mobile: wyśrodkowanie dzieci */
+    flex-direction: row;
+    align-items: center;
     width: 100%;
   }
 
@@ -56,11 +55,11 @@ body {
   }
 
   .page-content {
-  padding-top: 1rem;    /* Odstęp od nagłówka */
-  padding-bottom: 2.5rem;   /* Duży odstęp na dole strony (to czego chciałeś) */
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
 }
 
-  /* Wewnętrzny kontener nagłówka (zastępuje py-4) */
+  /* Header inner container */
 .header-inner {
   padding-top: 0.5rem;
   padding-bottom: 1rem;
@@ -70,14 +69,13 @@ body {
   .header-logo {
   display: flex;
   align-items: center;
-  gap: 0.15rem; /* Odpowiednik gap-3 */
+  gap: 0.15rem;
   
-  /* KLUCZ DO SUKCESU NA MOBILE: */
-  width: 100%;             /* Zajmij całą szerokość... */
-  justify-content: center; /* ...i wycentruj ikonę oraz tekst w środku */
+  width: 100%;
+  justify-content: center;
 }
 
-  /* Karta Oferty - Flexbox z odstępami (gap) */
+  /* Deal Card */
   .deal-card {
     display: flex;
     flex-direction: column;
@@ -86,51 +84,40 @@ body {
     border: 1px solid #262626;
     border-radius: 1rem;
     overflow: hidden;
-    transition: all 300ms;
+    transition: all 0.3s ease-in-out;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    /* Kluczowa zmiana: gap zapobiega nachodzeniu elementów */
     padding: 0.75rem 0.75rem 0.1rem 0.75rem;
   }
   .deal-card:hover {
     border-color: #404040;
     
-    /* ZMIANA: Zamiast translateY(-2px) dajemy scale */
-    transform: scale(1.05); /* 1.02 to powiększenie o 2%. Możesz dać 1.03 dla mocniejszego efektu */
+    transform: scale(1.05);
     
-    /* Ważne: Wyciągamy kartę na wierzch, żeby nie była przykryta przez sąsiednie karty */
     z-index: 10; 
     
-    /* Opcjonalnie: Mocniejszy cień, żeby karta wydawała się bliżej użytkownika */
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-
-  transition: all 0.3s ease-in-out;
 
   }
 
  
 
- /* --- MECHANIZM AI (Wersja: Hybrid Relative/Absolute) --- */
+ /* AI Box */
 
-/* 1. Wrapper - Trzyma miejsce */
 .ai-wrapper {
   position: relative;
-  /* Ustalamy minimalną wysokość, żeby wrapper trzymał fason */
   min-height: 6rem;
   margin: 0 1rem 1rem 1rem;
   z-index: 20;
 }
 
-/* 2. Box właściwy - Domyślnie jest RELATIVE (blokowy) */
 .ai-box {
-  /* FIX: To naprawia wystawanie. Padding będzie liczony "do wewnątrz" */
   box-sizing: border-box; 
   
   position: relative; 
   width: 100%;
   height: 100%; 
   
-  /* Teraz możesz bezpiecznie dać padding, nic nie wybuchnie */
-  padding: 0.5rem 0.75rem; /* Przywróciłem lekkie odstępy góra/dół dla estetyki */
+  padding: 0.5rem 0.75rem;
   
   background-color: rgba(34, 197, 94, 0.08);
   box-shadow: 0 0 25px rgba(34, 197, 94, 0.15); 
@@ -142,16 +129,14 @@ body {
   overflow: hidden; 
 }
 
-/* 3. Efekt najechania (Hover) */
 .ai-box:hover {
-  /* Dopiero TERAZ staje się absolutny, żeby wyjść "przed szereg" */
   position: absolute; 
   top: 0;
   left: 0;
-  width: 100%; /* Szerokość względem wrappera */
+  width: 100%;
   
   height: auto;        
-  min-height: 6rem; /* Żeby nie skurczył się poniżej oryginału */
+  min-height: 6rem;
   z-index: 50;         
   
   background-color: #141414; 
@@ -159,9 +144,8 @@ body {
   box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(34, 197, 94, 0.2);
 }
 
-/* 4. Kontrola tekstu */
 .ai-box p {
-  /* STAN SPOCZYNKU: 3 linie */
+  /* Truncate text to 3 lines */
   display: -webkit-box;
   -webkit-line-clamp: 3; 
   -webkit-box-orient: vertical;
@@ -170,7 +154,7 @@ body {
 }
 
 .ai-box:hover p {
-  /* STAN HOVER: Wszystko */
+  /* Show full text on hover */
   -webkit-line-clamp: unset !important;
   display: block !important;
 }
@@ -182,10 +166,9 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   
-  /* Flexbox settings */
   display: flex;
-  align-items: center; /* Wyrównanie w pionie */
-  gap: 0.2rem;         /* Odsunięcie ikony od tekstu (zamiast mr-2 w HTML) */
+  align-items: center;
+  gap: 0.2rem;
   margin-bottom: 0.4rem;  
 }
 
@@ -587,10 +570,5 @@ transition: opacity 0.4s ease 0.1s;
     /* Opcjonalnie: ograniczenie maksymalnej szerokości siatki, jeśli nie chcesz, by karty były gigantyczne na 4k */
   }
 
-   .header-results {
-    margin-top: 0;
-    min-width: 80px; /* Rezerwuje miejsce, żeby układ nie skakał przy zmianie cyfr */
-    justify-content: flex-end; /* Dopycha tekst do prawej krawędzi kontenera */
-    text-align: right;
-  }
+
 }
