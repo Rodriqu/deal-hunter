@@ -5,7 +5,7 @@ import DealsList, { Deal } from '@/components/DealsList';
 // ----------------------------------------------------
 // 1. Logika Pobierania Danych (Server-Side z Cache)
 // ----------------------------------------------------
-const MAX_DEALS_FETCH = 200;
+const MAX_DEALS_FETCH = 100;
 
 const getCachedDeals = unstable_cache(
   async () => {
