@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "link": "https://www.fly4free.pl/tanie-loty-do-rzymu-z-krakowa-styczen-2025/",
+    "title": "City break w Rzymie 3* hotel za 759 PLN",
+    "description": "TAGI: [z Krakowa, styczeń, pakiety, do Włoch, city break, esky, z Polski, wczasy]",
+    "price": "759 PLN",
+    "created_by": "Fly4free DealHunterAI",
+    "publication_date": "2025-01-15T10:30:00.000Z",
+    "evaluations": [
+      {
+        "strategy_id": "MAIN_GROQ",
+        "model_id": "qwen/qwen3-32b",
+        "prompt_id": "USER_LOGIC_PROMPT",
+        "reason": "Termin: Styczeń (Standard), Trasa: KRK -> Rzym, Cena: 759 PLN. Info: Standardowa cena za pakiet w Europie, zima w Rzymie. Analiza: Cena nie jest anomalią (Zasada 5 - niższy priorytet pakietów). Za drogo na okazję typu 'cebula'. Werdykt: Odrzucam (Standard/Pakiet).",
+        "is_interesting": false,
+        "is_priority": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "link": "https://www.fly4free.pl/tanie-loty-do-barcelony-luty-2025/",
+    "title": "Weekend w Barcelonie z Warszawy za 450 PLN",
+    "description": "TAGI: [z Warszawy, luty, city break, Hiszpania, Wizz Air, tanie loty]",
+    "price": "450 PLN",
+    "created_by": "Fly4free DealHunterAI",
+    "publication_date": "2025-01-16T09:15:00.000Z",
+    "evaluations": [
+      {
+        "strategy_id": "MAIN_GROQ",
+        "model_id": "qwen/qwen3-32b",
+        "prompt_id": "USER_LOGIC_PROMPT",
+        "reason": "Bardzo dobra cena na weekendowy wypad. Barcelona w lutym jest przyjemna. Werdykt: Polecam.",
+        "is_interesting": true,
+        "is_priority": true
+      },
+      {
+        "strategy_id": "CHECK_PRICE",
+        "model_id": "gpt-4-turbo",
+        "prompt_id": "PRICE_VALIDATOR",
+        "reason": "Cena 450 PLN jest o 30% niższa od średniej w tym okresie.",
+        "is_interesting": true,
+        "is_priority": false
+      }
+    ]
+  }
+]
