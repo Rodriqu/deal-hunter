@@ -31,6 +31,18 @@
   --accent-green-rgb: 34, 197, 94;
 }
 
+/* Motyw dla sekcji Flights (nadpisuje zmienne powyżej) */
+.theme-flights {
+  /* Główny akcent: Sky Blue zamiast Red */
+  --accent-red: #0ea5e9;
+  --accent-red-hover: #0284c7;
+  --accent-red-rgb: 14, 165, 233;
+
+  /* Akcent AI: Violet zamiast Green */
+  --accent-green: #8b5cf6;
+  --accent-green-rgb: 139, 92, 246;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);

@@ -1,0 +1,105 @@
+'use client';
+
+import React from 'react';
+import { 
+  Bot, Plane, Cpu, CheckCircle
+} from 'lucide-react';
+
+// Importujemy typy zdefiniowane w page.tsx (lub przenieś je do osobnego pliku types.ts w przyszłości)
+export interface FlightEvaluation {
+  strategy_id: string;
+  model_id: string;
+  prompt_id: string;
+  is_interesting: boolean;
+  is_priority: boolean;
+  reason: string;
+}
+
+export interface Flight {
+  id: number;
+  title: string;
+  link: string;
+  price: string | null;
+  publication_date: string;
+  created_by: string;
+  evaluations: FlightEvaluation[];
+}
+
+const FlightCard = ({ flight }: { flight: Flight }) => {
+  const formattedDate = new Intl.DateTimeFormat('pl-PL', {
+     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+  }).format(new Date(flight.publication_date));
+
+  // Sortujemy oceny: priorytetowe i interesujące na górę
+  const sortedEvaluations = [...flight.evaluations].sort((a, b) => 
+    (Number(b.is_interesting) - Number(a.is_interesting))
+  );
+
+  return (
+    <div className="deal-card group">
+      
+      {/* 1. NAGŁÓWEK: TYTUŁ + CENA */}
+      <h3 className="card-title">
+          <a href={flight.link} target="_blank" rel="noopener noreferrer" className="full-cover-link">
+            <span className="sr-only">Sprawdź lot</span>
+          </a>
+          <span className="card-title-text">{flight.title}</span>
+      </h3>
+      
+      <div className="card-price">
+          {flight.price || 'Cena nieznana'}
+      </div>
+
+      {/* Brak obrazka (zgodnie z wymaganiami), od razu przechodzimy do AI */}
+
+      {/* 2. ANALIZA AI (MULTI) */}
+      <div className="ai-wrapper" style={{ marginTop: '1rem', flexGrow: 1 }}>
+        <div className="ai-box">
+          <div className="ai-box-title">
+              <Bot className="w-4 h-4" />
+              <span>Analiza AI ({flight.evaluations.length})</span>
+          </div>
+          
+          {/* Lista ocen wewnątrz ai-box-text */}
+          <div className="ai-box-text space-y-3">
+            {sortedEvaluations.map((evalItem, idx) => (
+              <div key={idx} className={!evalItem.is_interesting ? 'opacity-60' : ''}>
+                <div className="flex items-center gap-2 mb-1 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--accent-green)' }}>
+                  <Cpu className="w-3 h-3" />
+                  <span>{evalItem.model_id.split('_')[0] || 'AI'}</span>
+                  {evalItem.is_interesting && <CheckCircle className="w-3 h-3" />}
+                </div>
+                <p>
+                  {evalItem.reason}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 3. STOPKA */}
+      <div className="card-footer">
+         <a 
+            href={flight.link} 
+            target="_blank"
+            className="btn-action"
+         >
+            SPRAWDŹ LOT 
+            <Plane className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
+         </a>
+         
+         <div className="card-meta-row">
+            <span className="card-meta-item">
+                {flight.created_by}
+            </span>
+            <span className="card-meta-item">
+                {formattedDate}
+            </span>
+         </div>
+      </div>
+    </div>
+  );
+};
+
+export default FlightCard;
