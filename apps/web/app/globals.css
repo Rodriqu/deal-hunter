@@ -33,6 +33,7 @@
 
 /* Motyw dla sekcji Flights (nadpisuje zmienne powyżej) */
 .theme-flights {
+  
   /* Główny akcent: Sky Blue zamiast Red */
   --accent-red: #0ea5e9;
   --accent-red-hover: #0284c7;
@@ -41,6 +42,10 @@
   /* Akcent AI: Violet zamiast Green */
   --accent-green: #8b5cf6;
   --accent-green-rgb: 139, 92, 246;
+
+  /* Mapujemy Orange na Blue w tym motywie, aby ikony (np. Sliders) były spójne */
+  --accent-orange: #0ea5e9;
+  
 }
 
 body {
@@ -110,8 +115,11 @@ body::selection {
   .header-actions-container {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.5rem;
     height: 3rem;
+    position: relative;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -139,11 +147,15 @@ body::selection {
   .search-wrapper {
     position: relative;
     width: 2.6rem;
+    max-width: 2.6rem; /* Punkt startowy dla animacji mobile */
     justify-content: flex-end;
     cursor: pointer;
     z-index: 20;
+    margin-left: 1rem;
+    flex-grow: 0;
     flex-shrink: 0;
     transition: 
+        width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         border-color 0.3s, 
@@ -155,6 +167,7 @@ body::selection {
     flex-grow: 1;
     cursor: text;
     background-color: var(--component-background);
+    margin-left: 1rem;
   }
 
   .search-input-field {
@@ -491,6 +504,7 @@ body::selection {
     .search-wrapper.open {
       width: 18rem;
       flex-grow: 0; /* Override mobile flex-grow */
+      width: 18rem;
     }
 
     /* On desktop, the results button is always visible */
@@ -499,6 +513,11 @@ body::selection {
       transform: none;
       max-width: 200px;
       margin: 0;
+      opacity: 1 !important;
+      transform: none !important;
+      max-width: 200px !important;
+      display: block !important;
+      margin: 0 !important;
     }
 
     .deals-grid {

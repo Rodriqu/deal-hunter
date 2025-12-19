@@ -1,7 +1,7 @@
 import { sql } from '@vercel/postgres';
 import { unstable_cache } from 'next/cache';
-import FlightsList from '@/components/FlightsList';
-import { Flight } from '@/components/FlightCard';
+import FlightsList from '@/flights/FlightsList';
+import { Flight } from '@/flights/FlightCard';
 
 const getFlightsRaw = unstable_cache(
   async () => {
