@@ -90,8 +90,8 @@ body::selection {
 
   .header-content {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .header-inner {
@@ -491,7 +491,7 @@ body::selection {
   .ai-eval-header {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 0.1rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.75rem;
@@ -499,8 +499,8 @@ body::selection {
     letter-spacing: 0.05em;
     color: var(--accent-green);
     margin-bottom: 0.4rem;
-    margin-top: 0.4rem;
     margin-right: 0.4rem;
+    margin-top: 0.4rem;
   }
 
   /* Wymuszenie rozmiaru ikon w nagłówku oceny */
@@ -512,16 +512,34 @@ body::selection {
 
   /* Pozycjonowanie pierwszego nagłówka (Primary) */
   .ai-eval-header.primary {
-    position: absolute;
-    top: 0.95rem;     /* Odpowiada padding-top kontenera ai-box */
-    right: 0.75rem;  /* Odpowiada padding-right kontenera ai-box */
+    /* Mobile First: W przepływie (brak overlapu), pod tytułem */
+    position: relative;
+    justify-content: left;
+    width: 100%;
     margin-top: 0;
+  }
+
+  @media (min-width: 400px) {
+    .ai-eval-header {
+      justify-content: flex-end;
+    }
+
+    .ai-eval-header.primary {
+      position: absolute;
+      justify-content: right;
+      top: 0.95rem;
+      right: 0.75rem;
+      width: auto;
+      margin-top: 0;
+    }
   }
 
   /* Responsive Adjustments */
   @media (min-width: 768px) {
     .header-content {
       flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
     }
     
     .header-logo {
