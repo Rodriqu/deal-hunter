@@ -171,7 +171,7 @@ export async function POST(req: Request) {
       */
 
     const result: IngestResult = {
-      success: true,
+      success: skippedFlights === 0 && skippedEvaluations === 0 && errorCount === 0,
       processed_flights: processedFlightIds.length,
       processed_evaluations: processedEvaluations,
       skipped_flights: skippedFlights,
