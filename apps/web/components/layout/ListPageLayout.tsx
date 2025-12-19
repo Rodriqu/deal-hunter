@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, X, SlidersHorizontal, Bot, Plane } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Bot, Plane, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -55,7 +55,25 @@ export default function ListPageLayout<T extends { id: any }>({
               {headerLogo}
               {headerTitle}
             </div>
-            
+            {/* NAVIGATION TABS */}
+            <div className="nav-tabs-container">
+              <Link 
+                href="/" 
+                prefetch={false}
+                className={`nav-tab-item ${pathname === '/' ? 'active' : ''}`}
+              >
+                <ShoppingBag className="w-4 h-4" />
+                Okazje
+              </Link>
+              <Link 
+                href="/flights" 
+                prefetch={false}
+                className={`nav-tab-item ${pathname === '/flights' ? 'active' : ''}`}
+              >
+                <Plane className="w-4 h-4" />
+                Loty
+              </Link>
+            </div>
             <div className="header-actions-container">
               <div
                 className={`action-btn-base search-wrapper ${isSearchOpen ? 'open' : ''} ${search.length > 0 ? 'has-value' : ''}`}
@@ -105,34 +123,6 @@ export default function ListPageLayout<T extends { id: any }>({
               </div>
             </div>
           </div>
-
-          {/* NAVIGATION TABS */}
-          <nav className="mt-4 flex gap-4 px-1">
-            <Link 
-              href="/" 
-              prefetch={false}
-              className={`no-underline pb-3 text-xs font-bold uppercase tracking-widest border-b-2 transition-colors flex items-center gap-2 ${
-                pathname === '/' 
-                ? 'border-[var(--accent-red)] text-[var(--foreground)]' 
-                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--foreground)]'
-              }`}
-            >
-              <Bot className="w-4 h-4" />
-              Okazje
-            </Link>
-            <Link 
-              href="/flights" 
-              prefetch={false}
-              className={`no-underline pb-3 text-xs font-bold uppercase tracking-widest border-b-2 transition-colors flex items-center gap-2 ${
-                pathname === '/flights' 
-                ? 'border-[var(--accent-red)] text-[var(--foreground)]' 
-                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--foreground)]'
-              }`}
-            >
-              <Plane className="w-4 h-4" />
-              Loty
-            </Link>
-          </nav>
         </div>
       </header>
 
