@@ -83,7 +83,7 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
           </div>
           
           {/* Lista ocen wewnątrz ai-box-text */}
-          <div className="ai-box-text">
+          <div className="space-y-3">
             {sortedEvaluations.map((evalItem, idx) => (
               <div key={idx} className={!evalItem.is_interesting ? 'opacity-60' : ''}>
                 {/* Dla pierwszego elementu nie renderujemy już nagłówka (jest wyżej), tylko sam tekst */}

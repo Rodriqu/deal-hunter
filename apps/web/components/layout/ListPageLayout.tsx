@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, X, SlidersHorizontal } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Bot, Plane } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface ListPageLayoutProps<T> {
   themeClassName?: string;
@@ -27,6 +29,7 @@ export default function ListPageLayout<T extends { id: any }>({
   const [search, setSearch] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const pathname = usePathname();
 
   const filteredItems = useMemo(() => 
     items.filter(item => searchFilter(item, search.toLowerCase()))
@@ -102,6 +105,34 @@ export default function ListPageLayout<T extends { id: any }>({
               </div>
             </div>
           </div>
+
+          {/* NAVIGATION TABS */}
+          <nav className="mt-4 flex gap-4 px-1">
+            <Link 
+              href="/" 
+              prefetch={false}
+              className={`no-underline pb-3 text-xs font-bold uppercase tracking-widest border-b-2 transition-colors flex items-center gap-2 ${
+                pathname === '/' 
+                ? 'border-[var(--accent-red)] text-[var(--foreground)]' 
+                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              <Bot className="w-4 h-4" />
+              Okazje
+            </Link>
+            <Link 
+              href="/flights" 
+              prefetch={false}
+              className={`no-underline pb-3 text-xs font-bold uppercase tracking-widest border-b-2 transition-colors flex items-center gap-2 ${
+                pathname === '/flights' 
+                ? 'border-[var(--accent-red)] text-[var(--foreground)]' 
+                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              <Plane className="w-4 h-4" />
+              Loty
+            </Link>
+          </nav>
         </div>
       </header>
 
