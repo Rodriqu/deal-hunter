@@ -110,13 +110,13 @@ body::selection {
   .header-actions-container {
     display: flex;
     align-items: center;
-    justify-content: right;
+    justify-content: flex-end;
     gap: 0.5rem;
     height: 3rem;
     position: relative;
     width: 100%;
     overflow: hidden;
-    margin-top: 0.25rem; /* Zmniejszony odstęp na mobile */
+    margin-top: 0.25rem; 
   }
 
   .action-btn-base {
@@ -149,7 +149,8 @@ body::selection {
     z-index: 20;
     margin-left: 1rem;
     flex-grow: 0;
-    flex-shrink: 0;
+    flex-shrink: 1; /* Utrzymuje flex-shrink podczas animacji zamykania */
+    min-width: 2.6rem; /* Zapobiega zgnieceniu poniżej rozmiaru ikony */
     transition: 
         width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
@@ -222,6 +223,7 @@ body::selection {
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     white-space: nowrap;
+    flex-shrink: 0; /* Zapobiega ściskaniu/przesuwaniu przycisku results */
   }
 
   .results-btn-wrapper.hidden-state {
@@ -242,6 +244,7 @@ body::selection {
 
   /* Navigation Tabs */
   .nav-tabs-container {
+    margin-top: -0.2rem; /* Podciągnięcie do góry na mobile */
     display: flex;
     gap: 1rem; /* Zwiększony odstęp między zakładkami */
     padding-left: 0.25rem;
@@ -253,7 +256,7 @@ body::selection {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem 0; /* Symetryczny padding góra/dół dla idealnego wycentrowania tekstu */
+    padding: 0.2rem 0; /* Mniejszy padding dla ciaśniejszego układu */
     font-size: 0.85rem; /* Powiększenie czcionki zakładek */
     font-weight: 700;
     text-transform: uppercase;
@@ -564,7 +567,7 @@ body::selection {
   }
 
   /* Responsive Adjustments */
-  @media (min-width: 1037px) {
+  @media (min-width: 846px) {
     .header-content {
       flex-direction: row;
       align-items: center;
@@ -583,12 +586,15 @@ body::selection {
       gap: 0.75rem;
       justify-content: flex-end;
       margin-top: 0; /* Reset marginesu z mobile */
+      flex-shrink: 1; /* Pozwala kontenerowi się kurczyć */
+      min-width: 0;
     }
 
     .search-wrapper.open {
       width: 18rem;
       flex-grow: 0; /* Override mobile flex-grow */
-      width: 18rem;
+      flex-shrink: 1; /* Pozwala searchowi się kurczyć gdy brakuje miejsca */
+      max-width: 100%;
     }
 
     /* On desktop, the results button is always visible */
