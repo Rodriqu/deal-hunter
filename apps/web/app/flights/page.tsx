@@ -18,6 +18,7 @@ const getFlightsRaw = unstable_cache(
           f.title, 
           f.link, 
           f.price, 
+          f.description,
           f.publication_date,
           f.created_by,
           json_agg(

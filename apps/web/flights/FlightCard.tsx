@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { 
-  Bot, Plane, Cpu, CheckCircle
+  Bot, Plane, Cpu, CheckCircle, Zap
 } from 'lucide-react';
 
 // Importujemy typy zdefiniowane w page.tsx (lub przenieś je do osobnego pliku types.ts w przyszłości)
@@ -36,6 +36,8 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
     (Number(b.is_interesting) - Number(a.is_interesting))
   );
 
+  const interestingCount = flight.evaluations.filter(e => e.is_interesting).length;
+
   const aiBoxRef = React.useRef<HTMLDivElement>(null);
 
   return (
@@ -63,20 +65,20 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
           onMouseLeave={() => { if (aiBoxRef.current) aiBoxRef.current.scrollTop = 0; }}>
           <div className="ai-box-title">
               <Bot className="w-4 h-4" />
-              <span>Analiza AI ({flight.evaluations.length})</span>
+              <span>Analiza AI ({interestingCount})</span>
           </div>
           
           {/* Lista ocen wewnątrz ai-box-text */}
           <div className="ai-box-text">
             {sortedEvaluations.map((evalItem, idx) => (
               <div key={idx} className={!evalItem.is_interesting ? 'opacity-60' : ''}>
-                <div className="flex items-center tracking-wider" style={{ color: 'var(--accent-green)' }}>
-                  <Cpu className="w-3 h-3" />
+                <div className={`ai-eval-header ${idx === 0 ? 'primary' : ''}`}>
                   <span>{evalItem.strategy_id || 'AI'}</span>
-                  {evalItem.is_priority && <CheckCircle className="w-3 h-3" />}
+                  {evalItem.is_interesting && <CheckCircle />}
+                  {evalItem.is_priority && <Zap style={{ color: '#fbbf24' }} />}
                 </div>
-                <p>
-                  {evalItem.reason}
+                <p className="ai-box-text">
+                    {evalItem.reason}
                 </p>
               </div>
             ))}

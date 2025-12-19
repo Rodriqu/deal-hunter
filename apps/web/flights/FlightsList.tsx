@@ -21,6 +21,7 @@ const FlightsHeaderTitle = (
 
 const flightsSearchFilter = (flight: Flight, searchTerm: string) => (
   flight.title.toLowerCase().includes(searchTerm) || 
+  (flight.description?.toLowerCase().includes(searchTerm) ?? false) ||
   flight.evaluations.some(e => e.reason.toLowerCase().includes(searchTerm))
 );
 

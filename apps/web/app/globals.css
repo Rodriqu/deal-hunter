@@ -269,7 +269,7 @@ body::selection {
   .deal-card:hover {
     border-color: var(--border-light);
     transform: scale(1.05);
-    z-index: 10;
+    z-index: 50;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   }
 
@@ -450,7 +450,7 @@ body::selection {
     border-color: var(--accent-green);
     box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(var(--accent-green-rgb), 0.2);
     max-height: 500px;
-    transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
+    transition: max-height 0.5s ease-in-out, background-color 0s, border-color 0.5s, box-shadow 0.5s;
     animation: enable-scroll 0.5s forwards;
   }
 
@@ -486,6 +486,36 @@ body::selection {
     /* Unset the line clamp to show full text on hover */
     display: block;
     -webkit-line-clamp: unset;
+  }
+
+  .ai-eval-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent-green);
+    margin-bottom: 0.4rem;
+    margin-top: 0.4rem;
+    margin-right: 0.4rem;
+  }
+
+  /* Wymuszenie rozmiaru ikon w nagłówku oceny */
+  .ai-eval-header svg {
+    width: 10px;
+    height: 10px;
+    min-width: 10px; /* Zapobiega zgniataniu */
+  }
+
+  /* Pozycjonowanie pierwszego nagłówka (Primary) */
+  .ai-eval-header.primary {
+    position: absolute;
+    top: 0.95rem;     /* Odpowiada padding-top kontenera ai-box */
+    right: 0.75rem;  /* Odpowiada padding-right kontenera ai-box */
+    margin-top: 0;
   }
 
   /* Responsive Adjustments */
