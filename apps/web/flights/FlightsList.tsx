@@ -27,9 +27,11 @@ const flightsSearchFilter = (flight: Flight, searchTerm: string) => (
 const EmptyState = (
   <div className="flex flex-col items-center justify-center py-40 animate-in fade-in zoom-in duration-500">
     <div>
-      <Search className="w-8 h-8 text-gray-600" strokeWidth={2} />
+      <Search className="w-8 h-8" strokeWidth={2} />
     </div>
-    <p className="text-gray-600 font-medium text-xs tracking-[0.2em] uppercase mt-4">Brak lotów</p>
+    <p className="text-gray-600 font-medium text-xs tracking-[0.2em] uppercase">
+      Brak wyników
+    </p>
   </div>
 );
 

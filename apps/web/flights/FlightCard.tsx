@@ -20,6 +20,7 @@ export interface Flight {
   title: string;
   link: string;
   price: string | null;
+  description: string | null;
   publication_date: string;
   created_by: string;
   evaluations: FlightEvaluation[];
@@ -35,6 +36,8 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
     (Number(b.is_interesting) - Number(a.is_interesting))
   );
 
+  const aiBoxRef = React.useRef<HTMLDivElement>(null);
+
   return (
     <div className="deal-card group">
       
@@ -47,27 +50,30 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
       </h3>
       
       <div className="card-price">
-          {flight.price || 'Cena nieznana'}
+          {flight.price || ''}
       </div>
 
       {/* Brak obrazka (zgodnie z wymaganiami), od razu przechodzimy do AI */}
 
       {/* 2. ANALIZA AI (MULTI) */}
-      <div className="ai-wrapper" style={{ marginTop: '1rem', flexGrow: 1 }}>
-        <div className="ai-box">
+      <div className="ai-wrapper">
+        <div 
+          className="ai-box"
+          ref={aiBoxRef}
+          onMouseLeave={() => { if (aiBoxRef.current) aiBoxRef.current.scrollTop = 0; }}>
           <div className="ai-box-title">
               <Bot className="w-4 h-4" />
               <span>Analiza AI ({flight.evaluations.length})</span>
           </div>
           
           {/* Lista ocen wewnątrz ai-box-text */}
-          <div className="ai-box-text space-y-3">
+          <div className="ai-box-text">
             {sortedEvaluations.map((evalItem, idx) => (
               <div key={idx} className={!evalItem.is_interesting ? 'opacity-60' : ''}>
-                <div className="flex items-center gap-2 mb-1 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--accent-green)' }}>
+                <div className="flex items-center tracking-wider" style={{ color: 'var(--accent-green)' }}>
                   <Cpu className="w-3 h-3" />
-                  <span>{evalItem.model_id.split('_')[0] || 'AI'}</span>
-                  {evalItem.is_interesting && <CheckCircle className="w-3 h-3" />}
+                  <span>{evalItem.strategy_id || 'AI'}</span>
+                  {evalItem.is_priority && <CheckCircle className="w-3 h-3" />}
                 </div>
                 <p>
                   {evalItem.reason}
@@ -76,6 +82,10 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="card-desc-small">
+        {flight.description || ''}
       </div>
 
       {/* 3. STOPKA */}

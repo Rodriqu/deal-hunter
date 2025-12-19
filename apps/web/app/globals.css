@@ -261,7 +261,7 @@ body::selection {
     background-color: var(--card-background);
     border: 1px solid var(--border);
     border-radius: 1rem;
-    overflow: hidden;
+    position: relative;
     transition: all 0.3s ease-in-out;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     padding: 0rem 0.5rem 0.75rem 0.5rem;
@@ -420,9 +420,16 @@ body::selection {
     backdrop-filter: blur(4px);
     border: 1px solid rgba(var(--accent-green-rgb), 0.1);
     border-radius: 0.5rem;
-    transition: all 0.5s ease-in-out;
+    /* Używamy konkretnych właściwości zamiast 'all', aby mieć pełną kontrolę nad overflow */
+    transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
     overflow: hidden;
+    z-index:30;
     max-height: 6rem;
+  }
+
+  @keyframes enable-scroll {
+    0%, 99% { overflow-y: hidden; }
+    100% { overflow-y: auto; }
   }
 
   /* 
@@ -443,6 +450,8 @@ body::selection {
     border-color: var(--accent-green);
     box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(var(--accent-green-rgb), 0.2);
     max-height: 500px;
+    transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
+    animation: enable-scroll 0.5s forwards;
   }
 
   .ai-box-title {

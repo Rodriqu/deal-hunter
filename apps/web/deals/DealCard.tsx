@@ -20,6 +20,8 @@ const DealCard = ({ deal }: { deal: Deal }) => {
      day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
   }).format(new Date(deal.pubDate));
 
+  const aiBoxRef = React.useRef<HTMLDivElement>(null);
+
   return (
     <div className="deal-card group">
       <h3 className="card-title">
@@ -44,7 +46,11 @@ const DealCard = ({ deal }: { deal: Deal }) => {
             )}
       </div>
       <div className="ai-wrapper">
-        <div className="ai-box">
+        <div 
+          className="ai-box"
+          ref={aiBoxRef}
+          onMouseLeave={() => { if (aiBoxRef.current) aiBoxRef.current.scrollTop = 0; }}
+        >
           <div className="ai-box-title">
               <Bot className="w-4 h-4" />
               <span>Analiza AI</span>
