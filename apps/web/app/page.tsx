@@ -1,6 +1,7 @@
 import { sql } from '@vercel/postgres';
 import { unstable_cache } from 'next/cache';
-import DealsList, { Deal } from '@/components/DealsList'; 
+import DealsList from '@/deals/DealsList';
+import { Deal } from '@/deals/DealCard'; 
 
 // ----------------------------------------------------
 // 1. Logika Pobierania Danych (Server-Side z Cache)

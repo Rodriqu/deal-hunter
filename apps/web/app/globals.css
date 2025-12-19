@@ -31,6 +31,18 @@
   --accent-green-rgb: 34, 197, 94;
 }
 
+/* Motyw dla sekcji Flights (nadpisuje zmienne powyżej) */
+.theme-flights {
+  /* Zamiana pomarańczowego na nowoczesny błękit */
+  --accent-orange: #1d85e6;
+  --accent-orange-rgb: 67, 131, 175;
+
+  /* Zamiana czerwonego na głęboki niebieski (Primary) */
+  --accent-red: #4383AF;
+  --accent-red-hover: #356a8f;
+  --accent-red-rgb: 67, 131, 175;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
@@ -78,8 +90,7 @@ body::selection {
 
   .header-content {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
   }
 
   .header-inner {
@@ -92,15 +103,20 @@ body::selection {
     align-items: center;
     gap: 0.15rem;
     justify-content: center;
+    font-size: 1.25rem; /* Powiększenie logo */
   }
 
   /* Header Search & Actions */
   .header-actions-container {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.5rem;
     height: 3rem;
+    position: relative;
+    width: 100%;
     overflow: hidden;
+    margin-top: 0.25rem; 
   }
 
   .action-btn-base {
@@ -127,11 +143,16 @@ body::selection {
   .search-wrapper {
     position: relative;
     width: 2.6rem;
+    max-width: 2.6rem; /* Punkt startowy dla animacji mobile */
     justify-content: flex-end;
     cursor: pointer;
     z-index: 20;
-    flex-shrink: 0;
+    margin-left: 1rem;
+    flex-grow: 0;
+    flex-shrink: 1; /* Utrzymuje flex-shrink podczas animacji zamykania */
+    min-width: 2.6rem; /* Zapobiega zgnieceniu poniżej rozmiaru ikony */
     transition: 
+        width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
         border-color 0.3s, 
@@ -143,6 +164,7 @@ body::selection {
     flex-grow: 1;
     cursor: text;
     background-color: var(--component-background);
+    margin-left: 1rem;
   }
 
   .search-input-field {
@@ -201,6 +223,7 @@ body::selection {
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     white-space: nowrap;
+    flex-shrink: 0; /* Zapobiega ściskaniu/przesuwaniu przycisku results */
   }
 
   .results-btn-wrapper.hidden-state {
@@ -217,6 +240,40 @@ body::selection {
     align-items: center;
     gap: 0.5rem;
     min-width: max-content;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs-container {
+    margin-top: -0.2rem; /* Podciągnięcie do góry na mobile */
+    display: flex;
+    gap: 1rem; /* Zwiększony odstęp między zakładkami */
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    justify-content: center;
+  }
+
+  .nav-tab-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0; /* Mniejszy padding dla ciaśniejszego układu */
+    font-size: 0.85rem; /* Powiększenie czcionki zakładek */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-tab-item:hover {
+    color: var(--foreground);
+  }
+
+  .nav-tab-item.active {
+    color: var(--foreground);
+    border-color: var(--accent-red);
   }
 
   /* Deals Grid */
@@ -241,7 +298,7 @@ body::selection {
     background-color: var(--card-background);
     border: 1px solid var(--border);
     border-radius: 1rem;
-    overflow: hidden;
+    position: relative;
     transition: all 0.3s ease-in-out;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     padding: 0rem 0.5rem 0.75rem 0.5rem;
@@ -249,7 +306,7 @@ body::selection {
   .deal-card:hover {
     border-color: var(--border-light);
     transform: scale(1.05);
-    z-index: 10;
+    z-index: 50;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   }
 
@@ -400,9 +457,16 @@ body::selection {
     backdrop-filter: blur(4px);
     border: 1px solid rgba(var(--accent-green-rgb), 0.1);
     border-radius: 0.5rem;
-    transition: all 0.5s ease-in-out;
+    /* Używamy konkretnych właściwości zamiast 'all', aby mieć pełną kontrolę nad overflow */
+    transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
     overflow: hidden;
+    z-index:30;
     max-height: 6rem;
+  }
+
+  @keyframes enable-scroll {
+    0%, 99% { overflow-y: hidden; }
+    100% { overflow-y: auto; }
   }
 
   /* 
@@ -423,6 +487,18 @@ body::selection {
     border-color: var(--accent-green);
     box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(var(--accent-green-rgb), 0.2);
     max-height: 500px;
+    transition: max-height 0.5s ease-in-out, background-color 0s, border-color 0.5s, box-shadow 0.5s;
+    animation: enable-scroll 0.5s forwards;
+  }
+
+  /* Nowy kontener Flexbox dla nagłówka AI Box */
+  .ai-box-header-wrapper {
+    display: flex;
+    justify-content: space-between; /* Rozpycha elementy na boki */
+    align-items: center;
+    flex-wrap: wrap; /* Kluczowe: pozwala spaść elementowi niżej przy braku miejsca */
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
   }
 
   .ai-box-title {
@@ -434,7 +510,8 @@ body::selection {
     display: flex;
     align-items: center;
     gap: 0.2rem;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0; /* Margin przeniesiony do wrappera */
+    white-space: nowrap; /* Tytuł nie powinien się łamać w środku */
   }
 
   .ai-box-title span {
@@ -459,10 +536,43 @@ body::selection {
     -webkit-line-clamp: unset;
   }
 
+  .ai-eval-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    gap: 0.1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent-green);
+    margin-bottom: 0.2rem;
+    margin-top: 0.2rem;
+  }
+
+  /* Wymuszenie rozmiaru ikon w nagłówku oceny */
+  .ai-eval-header svg {
+    width: 10px;
+    height: 10px;
+    min-width: 10px; /* Zapobiega zgniataniu */
+  }
+
+  /* Primary jest teraz w Flexboxie, usuwamy absolute positioning */
+  .ai-eval-header.primary {
+    margin: 0;
+    margin-top: 0.3rem;
+    margin-left: auto;
+    flex-shrink: 1; /* Pozwala się kurczyć w razie potrzeby */
+  }
+
   /* Responsive Adjustments */
-  @media (min-width: 768px) {
+  @media (min-width: 846px) {
     .header-content {
       flex-direction: row;
+      align-items: center;
+      justify-content: flex-start; /* Wyrównanie do lewej (logo i nav obok siebie) */
+      gap: 2.5rem; /* Odstęp między logo a nawigacją na desktopie */
     }
     
     .header-logo {
@@ -474,11 +584,17 @@ body::selection {
       width: auto;
       margin-left: auto;
       gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0; /* Reset marginesu z mobile */
+      flex-shrink: 1; /* Pozwala kontenerowi się kurczyć */
+      min-width: 0;
     }
 
     .search-wrapper.open {
       width: 18rem;
       flex-grow: 0; /* Override mobile flex-grow */
+      flex-shrink: 1; /* Pozwala searchowi się kurczyć gdy brakuje miejsca */
+      max-width: 100%;
     }
 
     /* On desktop, the results button is always visible */
@@ -487,10 +603,20 @@ body::selection {
       transform: none;
       max-width: 200px;
       margin: 0;
+      opacity: 1 !important;
+      transform: none !important;
+      max-width: 200px !important;
+      display: block !important;
+      margin: 0 !important;
     }
 
     .deals-grid {
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    }
+
+    .nav-tabs-container {
+      justify-content: flex-start;
+      margin-top: 0; /* Reset marginesu z mobile */
     }
   }
 }
