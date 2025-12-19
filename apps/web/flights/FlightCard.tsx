@@ -37,6 +37,7 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
   );
 
   const interestingCount = flight.evaluations.filter(e => e.is_interesting).length;
+  const primaryEval = sortedEvaluations[0]; // Pobieramy pierwszą ocenę do nagłówka
 
   const aiBoxRef = React.useRef<HTMLDivElement>(null);
 
@@ -63,20 +64,36 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
           className="ai-box"
           ref={aiBoxRef}
           onMouseLeave={() => { if (aiBoxRef.current) aiBoxRef.current.scrollTop = 0; }}>
-          <div className="ai-box-title">
-              <Bot className="w-4 h-4" />
-              <span>Analiza AI ({interestingCount})</span>
+          
+          {/* FLEX CONTAINER: Tytuł + Primary Header */}
+          <div className="ai-box-header-wrapper">
+            <div className="ai-box-title">
+                <Bot className="w-4 h-4" />
+                <span>Analiza AI ({interestingCount})</span>
+            </div>
+            
+            {/* Renderujemy nagłówek pierwszej oceny tutaj, aby był w jednej linii z tytułem */}
+            {primaryEval && (
+               <div className="ai-eval-header primary">
+                  <span>{primaryEval.strategy_id || 'AI'}</span>
+                  {primaryEval.is_interesting && <CheckCircle />}
+                  {primaryEval.is_priority && <Zap style={{ color: '#fbbf24' }} />}
+               </div>
+            )}
           </div>
           
           {/* Lista ocen wewnątrz ai-box-text */}
           <div className="ai-box-text">
             {sortedEvaluations.map((evalItem, idx) => (
               <div key={idx} className={!evalItem.is_interesting ? 'opacity-60' : ''}>
-                <div className={`ai-eval-header ${idx === 0 ? 'primary' : ''}`}>
-                  <span>{evalItem.strategy_id || 'AI'}</span>
-                  {evalItem.is_interesting && <CheckCircle />}
-                  {evalItem.is_priority && <Zap style={{ color: '#fbbf24' }} />}
-                </div>
+                {/* Dla pierwszego elementu nie renderujemy już nagłówka (jest wyżej), tylko sam tekst */}
+                {idx > 0 && (
+                  <div className="ai-eval-header">
+                    <span>{evalItem.strategy_id || 'AI'}</span>
+                    {evalItem.is_interesting && <CheckCircle />}
+                    {evalItem.is_priority && <Zap style={{ color: '#fbbf24' }} />}
+                  </div>
+                )}
                 <p className="ai-box-text">
                     {evalItem.reason}
                 </p>
