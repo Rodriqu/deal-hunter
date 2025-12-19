@@ -1,20 +1,20 @@
 'use client';
 
 import React from 'react';
-import { Plane, Search } from 'lucide-react';
+import { Bot, Search } from 'lucide-react';
 import ListPageLayout from '@/components/layout/ListPageLayout';
 import FlightCard, { Flight } from './FlightCard';
 
 const FlightsHeaderLogo = (
-  <div className="bg-gradient-to-br from-[var(--accent-red)] to-blue-600 p-2 rounded-xl shadow-lg shadow-blue-900/20 text-white">
-    <Plane className="w-6 h-6"/>
+  <div className="bg-gradient-to-br from-[var(--accent-red)] to-[var(--accent-orange)] p-2 rounded-xl shadow-lg shadow-blue-900/20 text-white">
+    <Bot className="w-6 h-6"/>
   </div>
 );
 
 const FlightsHeaderTitle = (
   <div>
     <h1 className="font-bold text-xl tracking-tight leading-none">
-      Flight<span className="text-[var(--accent-red)]">Hunter</span>
+      FlightHunter<span className="text-[var(--accent-orange)]">AI</span>
     </h1>
   </div>
 );

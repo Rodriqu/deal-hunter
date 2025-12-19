@@ -6,7 +6,7 @@ import ListPageLayout from '@/components/layout/ListPageLayout';
 import DealCard, { Deal } from './DealCard';
 
 const DealsHeaderLogo = (
-  <div className="bg-gradient-to-br from-[#E03E2D] to-[#ff5500] p-2 rounded-xl shadow-lg shadow-orange-900/20">
+  <div className="bg-gradient-to-br from-[var(--accent-red)] to-[var(--accent-orange)] p-2 rounded-xl shadow-lg shadow-orange-900/20">
     <Bot className="w-6 h-6"/>
   </div>
 );
@@ -14,7 +14,7 @@ const DealsHeaderLogo = (
 const DealsHeaderTitle = (
   <div>
     <h1 className="font-bold text-xl tracking-tight leading-none">
-      DealHunter<span className="text-[#ff5500]">AI</span>
+      DealHunter<span className="text-[var(--accent-orange)]">AI</span>
     </h1>
   </div>
 );

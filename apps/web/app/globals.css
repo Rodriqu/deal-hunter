@@ -33,19 +33,14 @@
 
 /* Motyw dla sekcji Flights (nadpisuje zmienne powyżej) */
 .theme-flights {
-  
-  /* Główny akcent: Sky Blue zamiast Red */
-  --accent-red: #0ea5e9;
-  --accent-red-hover: #0284c7;
-  --accent-red-rgb: 14, 165, 233;
+  /* Zamiana pomarańczowego na nowoczesny błękit */
+  --accent-orange: #1d85e6;
+  --accent-orange-rgb: 67, 131, 175;
 
-  /* Akcent AI: Violet zamiast Green */
-  --accent-green: #8b5cf6;
-  --accent-green-rgb: 139, 92, 246;
-
-  /* Mapujemy Orange na Blue w tym motywie, aby ikony (np. Sliders) były spójne */
-  --accent-orange: #0ea5e9;
-  
+  /* Zamiana czerwonego na głęboki niebieski (Primary) */
+  --accent-red: #4383AF;
+  --accent-red-hover: #356a8f;
+  --accent-red-rgb: 67, 131, 175;
 }
 
 body {
