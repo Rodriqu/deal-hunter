@@ -22,6 +22,7 @@ interface FlightIngestPayload {
   created_by: string;
   publication_date: string; // ISO String
   evaluations: AiEvaluationDTO[];
+  sent_to_email?: boolean;
 }
 
 type IngestResult = {
@@ -52,7 +53,8 @@ function isValidFlight(flight: any): flight is FlightIngestPayload {
     typeof flight.publication_date === 'string' &&
     !isNaN(Date.parse(flight.publication_date)) &&
     // Zabezpieczenie: evaluations musi być tablicą (jeśli istnieje), aby uniknąć błędów iteracji
-    (flight.evaluations === undefined || flight.evaluations === null || Array.isArray(flight.evaluations))
+    (flight.evaluations === undefined || flight.evaluations === null || Array.isArray(flight.evaluations)) &&
+    (flight.sent_to_email === undefined || typeof flight.sent_to_email === 'boolean')
   );
 }
 
@@ -110,7 +112,7 @@ export async function POST(req: Request) {
         // Ignorujemy img_src, gdyż tabela flights go nie posiada (wg ground truth SQL)
         const { rows } = await sql`
           INSERT INTO flights (
-              link, title, description, price, created_by, publication_date
+              link, title, description, price, created_by, publication_date, sent_to_email
           )
           VALUES (
               ${item.link}, 
@@ -118,7 +120,8 @@ export async function POST(req: Request) {
               ${item.description || null}, 
               ${item.price || null}, 
               ${item.created_by}, 
-              ${item.publication_date}
+              ${item.publication_date},
+              ${item.sent_to_email ?? false}
           )
           RETURNING id;
         `;
