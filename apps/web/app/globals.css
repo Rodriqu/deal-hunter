@@ -415,7 +415,7 @@ body::selection {
     transition: all 200ms;
     background-color: var(--accent-red);
     text-decoration: none;
-    box-shadow: 0 4px 14px 0 rgba(var(--accent-red-rgb), 0.4);
+    box-shadow: 0 4px 10px 0 rgba(var(--accent-red-rgb), 0.4);
     margin: 1.5rem 0.5rem 0.5rem;
   }
   .btn-action:hover {
@@ -453,7 +453,7 @@ body::selection {
     height: 100%;
     padding: 0.5rem 0.75rem;
     background-color: rgba(var(--accent-green-rgb), 0.08);
-    box-shadow: 0 0 25px rgba(var(--accent-green-rgb), 0.15);
+    box-shadow: 0 0 10px rgba(var(--accent-green-rgb), 0.15);
     backdrop-filter: blur(4px);
     border: 1px solid rgba(var(--accent-green-rgb), 0.1);
     border-radius: 0.5rem;
