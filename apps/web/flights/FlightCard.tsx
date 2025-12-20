@@ -69,7 +69,7 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
           <div className="ai-box-header-wrapper">
             <div className="ai-box-title">
                 <Bot className="w-4 h-4" />
-                <span>Analiza AI ({interestingCount})</span>
+                <span>Analiza AI ({interestingCount} / {flight.evaluations.length})</span>
             </div>
             
             {/* Renderujemy nagłówek pierwszej oceny tutaj, aby był w jednej linii z tytułem */}
