@@ -107,7 +107,7 @@ export async function POST(req: Request) {
       }
 
       try {
-        // A. INSERT Lotu (Tabela Faktów)
+        // A. UPSERT Lotu (Tabela Faktów) - gdy konflikt to nadpisanie nowym payloadem.
         // Mapowanie: link -> link, created_by -> created_by
         // Ignorujemy img_src, gdyż tabela flights go nie posiada (wg ground truth SQL)
         const { rows } = await sql`
@@ -123,6 +123,14 @@ export async function POST(req: Request) {
               ${item.publication_date},
               ${item.sent_to_email ?? false}
           )
+          ON CONFLICT (link) DO UPDATE SET
+              title = EXCLUDED.title,
+              description = EXCLUDED.description,
+              price = EXCLUDED.price,
+              publication_date = EXCLUDED.publication_date,
+              sent_to_email = EXCLUDED.sent_to_email,
+              updated_by = EXCLUDED.created_by,
+              updated_at = NOW()
           RETURNING id;
         `;
         
