@@ -241,7 +241,7 @@ body::selection {
   /* Was translateX(0). 'none' avoids creating a stacking context when idle */
   max-width: 200px;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: visible;
+  overflow: hidden;
   /* Changed from hidden to allow dropdown */
   white-space: nowrap;
   flex-shrink: 0;
