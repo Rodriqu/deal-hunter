@@ -192,13 +192,15 @@ export default function ListPageLayout<T extends { id: any }>({
         </div>
       </header>
 
-      <main className="layout-container page-content relative">
+      <main className="layout-container page-content relative min-h-[50vh]">
         {isLoading && (
-          <div className="absolute top-4 right-4 z-10 animate-in fade-in duration-300">
-            <Loader2 className="w-5 h-5 text-[var(--accent-orange)] animate-spin" />
+          <div className="loader-overlay">
+            <div className="loader-spinner-box">
+              <Loader2 className="w-8 h-8 text-[var(--accent-orange)] animate-spin" />
+            </div>
           </div>
         )}
-        <div className={`deals-grid transition-opacity duration-200 ${isLoading ? 'opacity-50' : ''}`}>
+        <div className={`deals-grid ${isLoading ? 'loading' : ''}`}>
           {filteredItems.map(item => (
             <React.Fragment key={item.id}>
               {renderItem(item)}

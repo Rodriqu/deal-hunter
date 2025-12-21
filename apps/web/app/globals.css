@@ -275,7 +275,7 @@ body::selection {
   padding: 0.5rem;
   min-width: 180px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  z-index: 50;
+  z-index: 100;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -365,6 +365,7 @@ body::selection {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 0.875fr));
   justify-content: center;
   margin-top: 5px;
+  transition: opacity 0.3s ease;
 }
 
 /* Deal Card */
@@ -664,6 +665,46 @@ body::selection {
   /* Pozwala się kurczyć w razie potrzeby */
 }
 
+/* Custom Loader Styles */
+.loader-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  border-radius: 0.75rem;
+  /* rounded-xl matches layout container */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.loader-spinner-box {
+  background-color: rgba(23, 23, 23, 0.95);
+  /* neutral-900/95 */
+  padding: 1rem;
+  border-radius: 50%;
+  /* Removed border and strong shadow as requested ('ramka') */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.deals-grid.loading {
+  opacity: 0.5;
+  pointer-events: none;
+  /* Removed filter: blur and transform: scale to prevent jumping */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* Responsive Adjustments */
 @media (min-width: 846px) {
   .header-content {
@@ -703,12 +744,8 @@ body::selection {
 
   /* On desktop, the results button is always visible */
   .results-btn-wrapper.hidden-state {
-    opacity: 1;
-    transform: none;
-    max-width: 200px;
-    margin: 0;
-    pointer-events: all;
-    overflow: auto;
+    pointer-events: auto !important;
+    overflow: auto !important;
     opacity: 1 !important;
     transform: none !important;
     max-width: 200px !important;
