@@ -93,7 +93,7 @@ body::selection {
   /* Site Header */
   .site-header {
     position: relative;
-    z-index: 40;
+    z-index: 60;
     background-color: rgba(10, 10, 10, 0.9);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -237,7 +237,8 @@ body::selection {
 
 .results-btn-wrapper {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
+  /* Was translateX(0). 'none' avoids creating a stacking context when idle */
   max-width: 200px;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: visible;
@@ -279,6 +280,21 @@ body::selection {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  /* CSS Animation for "unfolding" effect */
+  animation: dropdown-slide-down 0.2s ease-out forwards;
+  transform-origin: top;
+}
+
+@keyframes dropdown-slide-down {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }
 
 .sort-option {
