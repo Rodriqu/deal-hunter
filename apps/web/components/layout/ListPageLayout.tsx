@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, X, SlidersHorizontal, Bot, Plane, ShoppingBag } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect, useTransition, useDeferredValue } from 'react';
+import { Search, X, SlidersHorizontal, Bot, Plane, ShoppingBag, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -25,15 +25,29 @@ export default function ListPageLayout<T extends { id: any }>({
   renderItem,
   searchPlaceholder = 'Szukaj...',
   emptyState,
-}: ListPageLayoutProps<T>) {
+  sortOptions,
+  currentSort,
+  onSortChange,
+}: ListPageLayoutProps<T> & {
+  sortOptions?: { label: string; value: string }[];
+  currentSort?: string;
+  onSortChange?: (value: string) => void;
+}) {
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const [isSortPending, startSortTransition] = useTransition();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const sortRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  const filteredItems = useMemo(() => 
-    items.filter(item => searchFilter(item, search.toLowerCase()))
-  , [search, items, searchFilter]);
+  const filteredItems = useMemo(() =>
+    items.filter(item => searchFilter(item, deferredSearch.toLowerCase()))
+    , [deferredSearch, items, searchFilter]);
+
+  const isSearching = search !== deferredSearch;
+  const isLoading = isSortPending;
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -41,10 +55,33 @@ export default function ListPageLayout<T extends { id: any }>({
     }
   }, [isSearchOpen]);
 
+  // Click outside to close sort dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (sortRef.current && !sortRef.current.contains(event.target as Node)) {
+        setIsSortOpen(false);
+      }
+    };
+    if (isSortOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isSortOpen]);
+
   const closeSearch = () => {
     setSearch('');
     setIsSearchOpen(false);
   };
+
+  const handleResultsClick = () => {
+    if (sortOptions && sortOptions.length > 0) {
+      setIsSortOpen(!isSortOpen);
+    }
+  };
+
+  const isSortActive = currentSort && sortOptions && currentSort !== sortOptions[0]?.value;
 
   return (
     <div className={`${themeClassName} min-h-screen pb-20`}>
@@ -57,16 +94,16 @@ export default function ListPageLayout<T extends { id: any }>({
             </div>
             {/* NAVIGATION TABS */}
             <div className="nav-tabs-container">
-              <Link 
-                href="/" 
+              <Link
+                href="/"
                 prefetch={false}
                 className={`nav-tab-item ${pathname === '/' ? 'active' : ''}`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 Okazje
               </Link>
-              <Link 
-                href="/flights" 
+              <Link
+                href="/flights"
                 prefetch={false}
                 className={`nav-tab-item ${pathname === '/flights' ? 'active' : ''}`}
               >
@@ -113,21 +150,55 @@ export default function ListPageLayout<T extends { id: any }>({
                 )}
               </div>
 
-              <div className={`results-btn-wrapper ${isSearchOpen ? 'hidden-state' : ''}`}>
-                <button className="action-btn-base results-content group">
-                  <SlidersHorizontal className="w-4 h-4 transition-colors group-hover:text-[var(--accent-orange)]" />
-                  <span className="font-mono text-sm text-gray-500 group-hover:text-gray-300">
+              <div
+                className={`results-btn-wrapper ${isSearchOpen ? 'hidden-state' : ''} ${isSortActive ? 'active-sort' : ''}`}
+                ref={sortRef}
+              >
+                <button
+                  className="action-btn-base results-content group"
+                  onClick={handleResultsClick}
+                >
+                  <SlidersHorizontal className={`w-4 h-4 transition-colors ${isSortActive ? 'text-[var(--accent-orange)]' : 'group-hover:text-[var(--accent-orange)]'}`} />
+                  <span className={`font-mono text-sm ${isSortActive ? 'text-gray-300' : 'text-gray-500'} group-hover:text-gray-300`}>
                     {filteredItems.length}
                   </span>
                 </button>
+
+                {/* Dropdown Menu */}
+                {isSortOpen && sortOptions && (
+                  <div className="sort-dropdown animate-in fade-in zoom-in-95 duration-200">
+                    {sortOptions.map((option) => (
+                      <button
+                        key={option.value}
+                        className={`sort-option ${currentSort === option.value ? 'active' : ''}`}
+                        onClick={(e) => {
+                          if (onSortChange) {
+                            e.stopPropagation(); // prevent closing
+                            startSortTransition(() => {
+                              onSortChange(option.value);
+                            });
+                            setIsSortOpen(false);
+                          }
+                        }}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="layout-container page-content">
-        <div className="deals-grid">
+      <main className="layout-container page-content relative">
+        {isLoading && (
+          <div className="absolute top-4 right-4 z-10 animate-in fade-in duration-300">
+            <Loader2 className="w-5 h-5 text-[var(--accent-orange)] animate-spin" />
+          </div>
+        )}
+        <div className={`deals-grid transition-opacity duration-200 ${isLoading ? 'opacity-50' : ''}`}>
           {filteredItems.map(item => (
             <React.Fragment key={item.id}>
               {renderItem(item)}

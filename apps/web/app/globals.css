@@ -24,7 +24,7 @@
   --accent-red-hover: #c62828;
   --accent-orange: #ff5500;
   --accent-green: #22c55e;
-  
+
   /* RGB versions for use with alpha transparency */
   --accent-red-rgb: 224, 62, 45;
   --accent-orange-rgb: 255, 85, 0;
@@ -57,10 +57,22 @@ body::selection {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--scrollbar-track); }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
 @layer components {
 
@@ -103,7 +115,8 @@ body::selection {
     align-items: center;
     gap: 0.15rem;
     justify-content: center;
-    font-size: 1.25rem; /* Powiększenie logo */
+    font-size: 1.25rem;
+    /* Powiększenie logo */
   }
 
   /* Header Search & Actions */
@@ -115,508 +128,601 @@ body::selection {
     height: 3rem;
     position: relative;
     width: 100%;
-    overflow: hidden;
-    margin-top: 0.25rem; 
+    margin-top: 0.25rem;
   }
+}
 
-  .action-btn-base {
-    height: 2.6rem;
-    background-color: var(--component-background);
-    border: 1px solid var(--border-dark);
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
-    color: var(--text-muted);
-    box-sizing: border-box;
-  }
+.action-btn-base {
+  height: 2.6rem;
+  background-color: var(--component-background);
+  border: 1px solid var(--border-dark);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  color: var(--text-muted);
+  box-sizing: border-box;
+}
 
-  .action-btn-base:hover,
-  .search-wrapper.open,
-  .search-wrapper.has-value {
-    border-color: var(--accent-orange);
-    box-shadow: 0 0 0 1px var(--accent-orange);
-    color: var(--foreground);
-  }
-  
-  .search-wrapper {
-    position: relative;
-    width: 2.6rem;
-    max-width: 2.6rem; /* Punkt startowy dla animacji mobile */
-    justify-content: flex-end;
-    cursor: pointer;
-    z-index: 20;
-    margin-left: 1rem;
-    flex-grow: 0;
-    flex-shrink: 1; /* Utrzymuje flex-shrink podczas animacji zamykania */
-    min-width: 2.6rem; /* Zapobiega zgnieceniu poniżej rozmiaru ikony */
-    transition: 
-        width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-        max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-        flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-        border-color 0.3s, 
-        box-shadow 0.3s;
-  }
+.action-btn-base:hover,
+.search-wrapper.open,
+.search-wrapper.has-value {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 1px var(--accent-orange);
+  color: var(--foreground);
+}
 
-  .search-wrapper.open {
-    max-width: 100%;
-    flex-grow: 1;
-    cursor: text;
-    background-color: var(--component-background);
-    margin-left: 1rem;
-  }
+.search-wrapper {
+  position: relative;
+  width: 2.6rem;
+  max-width: 2.6rem;
+  /* Punkt startowy dla animacji mobile */
+  justify-content: flex-end;
+  cursor: pointer;
+  z-index: 20;
+  margin-left: 1rem;
+  flex-grow: 0;
+  flex-shrink: 1;
+  /* Utrzymuje flex-shrink podczas animacji zamykania */
+  min-width: 2.6rem;
+  /* Zapobiega zgnieceniu poniżej rozmiaru ikony */
+  transition:
+    width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
 
-  .search-input-field {
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--foreground);
-    padding-left: 1rem;
-    padding-right: 2.5rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease 0.1s;
-  }
+.search-wrapper.open {
+  max-width: 100%;
+  flex-grow: 1;
+  cursor: text;
+  background-color: var(--component-background);
+  margin-left: 1rem;
+}
 
-  .search-wrapper.open .search-input-field {
-    opacity: 1;
-    pointer-events: auto;
-  }
+.search-input-field {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--foreground);
+  padding-left: 1rem;
+  padding-right: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.1s;
+}
 
-  .search-icon-trigger {
-    position: absolute;
-    right: 0;
-    top: 0;
-    height: 100%;
-    width: 2.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.search-wrapper.open .search-input-field {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-  .search-close-btn {
-    position: absolute;
-    right: 0;
-    top: 0;
-    height: 100%;
-    width: 2.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text-muted);
-    z-index: 30;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  .search-close-btn:hover { color: var(--foreground); }
+.search-icon-trigger {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  .results-btn-wrapper {
-    opacity: 1;
-    transform: translateX(0);
-    max-width: 200px;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
-    white-space: nowrap;
-    flex-shrink: 0; /* Zapobiega ściskaniu/przesuwaniu przycisku results */
-  }
+.search-close-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-muted);
+  z-index: 30;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
-  .results-btn-wrapper.hidden-state {
-    opacity: 0;
-    transform: translateX(20px);
-    max-width: 0;
-    margin: 0;
-    padding: 0;
-  }
+.search-close-btn:hover {
+  color: var(--foreground);
+}
 
-  .results-content {
-    padding: 0 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-width: max-content;
-  }
+.results-btn-wrapper {
+  opacity: 1;
+  transform: translateX(0);
+  max-width: 200px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+  /* Changed from hidden to allow dropdown */
+  white-space: nowrap;
+  flex-shrink: 0;
+  /* Zapobiega ściskaniu/przesuwaniu przycisku results */
+}
 
-  /* Navigation Tabs */
-  .nav-tabs-container {
-    margin-top: -0.2rem; /* Podciągnięcie do góry na mobile */
-    display: flex;
-    gap: 1rem; /* Zwiększony odstęp między zakładkami */
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
-    justify-content: center;
-  }
+.results-btn-wrapper.hidden-state {
+  opacity: 0;
+  transform: translateX(20px);
+  max-width: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  /* Ensure it doesn't block clicks when hidden */
+  overflow: hidden;
+  /* Hide content when collapsed */
+}
 
-  .nav-tab-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.2rem 0; /* Mniejszy padding dla ciaśniejszego układu */
-    font-size: 0.85rem; /* Powiększenie czcionki zakładek */
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-decoration: none;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-  }
+.results-btn-wrapper.active-sort .action-btn-base {
+  border-color: var(--accent-orange);
+  color: var(--foreground);
+}
 
-  .nav-tab-item:hover {
-    color: var(--foreground);
-  }
+/* Sort Dropdown */
+.sort-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background-color: var(--component-background);
+  border: 1px solid var(--border-dark);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  min-width: 180px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
 
-  .nav-tab-item.active {
-    color: var(--foreground);
-    border-color: var(--accent-red);
-  }
+.sort-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
 
-  /* Deals Grid */
-  .deals-grid {
-    display: grid;
-    gap: 2rem;
-    /* 
+.sort-option:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--foreground);
+}
+
+.sort-option.active {
+  background-color: var(--accent-orange);
+  color: white;
+}
+
+
+.results-content {
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: max-content;
+}
+
+/* Navigation Tabs */
+.nav-tabs-container {
+  margin-top: -0.2rem;
+  /* Podciągnięcie do góry na mobile */
+  display: flex;
+  gap: 1rem;
+  /* Zwiększony odstęp między zakładkami */
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  justify-content: center;
+}
+
+.nav-tab-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+  /* Mniejszy padding dla ciaśniejszego układu */
+  font-size: 0.85rem;
+  /* Powiększenie czcionki zakładek */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-tab-item:hover {
+  color: var(--foreground);
+}
+
+.nav-tab-item.active {
+  color: var(--foreground);
+  border-color: var(--accent-red);
+}
+
+/* Deals Grid */
+.deals-grid {
+  display: grid;
+  gap: 2rem;
+  /* 
       Create as many columns as can fit.
       Each column should be a minimum of 380px.
       If there is extra space, stretch the columns (1fr), but not smaller than 380px.
     */
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 0.875fr));
-    justify-content: center;
-    margin-top: 5px;
-  }
-  
-  /* Deal Card */
-  .deal-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background-color: var(--card-background);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    position: relative;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    padding: 0rem 0.5rem 0.75rem 0.5rem;
-  }
-  .deal-card:hover {
-    border-color: var(--border-light);
-    transform: scale(1.05);
-    z-index: 50;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 0.875fr));
+  justify-content: center;
+  margin-top: 5px;
+}
+
+/* Deal Card */
+.deal-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 0rem 0.5rem 0.75rem 0.5rem;
+}
+
+.deal-card:hover {
+  border-color: var(--border-light);
+  transform: scale(1.05);
+  z-index: 50;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.deal-image-container {
+  margin: 0.5rem 1rem 1.25rem;
+  background-color: var(--foreground);
+  border-radius: 0.75rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.deal-image-container img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card-title {
+  position: relative;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent-orange);
+  transition: all 0.3s ease;
+  height: 3.25rem;
+  /* Fixed height */
+  margin: 1rem;
+
+  /* Use flexbox to center the child span */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* Fallback for text alignment */
+}
+
+.card-title-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  /* Ensure span doesn't overflow its container */
+}
+
+.card-title a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.group:hover .card-title:hover {
+  text-shadow: 0 0 15px rgba(var(--accent-orange-rgb), 0.6), 0 0 5px rgba(var(--accent-orange-rgb), 0.3);
+}
+
+.card-price {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.card-desc-small {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding: 0 1rem;
+  flex-grow: 1;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 6.75rem;
+  /* Lock height to prevent cutting off text. 6 lines * 1.5 line-height * 0.75rem font-size = 6.75rem */
+}
+
+.card-footer {
+  margin-top: auto;
+  padding: 0 1rem 0rem 1rem;
+}
+
+.full-cover-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+  font-weight: 700;
+  padding: 1.25rem 0;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 200ms;
+  background-color: var(--accent-red);
+  text-decoration: none;
+  box-shadow: 0 4px 10px 0 rgba(var(--accent-red-rgb), 0.4);
+  margin: 1.5rem 0.5rem 0.5rem;
+}
+
+.btn-action:hover {
+  background-color: var(--accent-red-hover);
+  box-shadow: 0 6px 20px rgba(var(--accent-red-rgb), 0.3);
+  transform: translateY(-1px);
+}
+
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.card-meta-item {
+  font-size: 0.65rem;
+  color: var(--text-muted-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* AI Analysis Box */
+.ai-wrapper {
+  position: relative;
+  height: 6rem;
+  margin: 0 1rem 1rem 1rem;
+  z-index: 20;
+}
+
+.ai-box {
+  box-sizing: border-box;
+  position: relative;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(var(--accent-green-rgb), 0.08);
+  box-shadow: 0 0 10px rgba(var(--accent-green-rgb), 0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(var(--accent-green-rgb), 0.1);
+  border-radius: 0.5rem;
+  /* Używamy konkretnych właściwości zamiast 'all', aby mieć pełną kontrolę nad overflow */
+  transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
+  overflow: hidden;
+  z-index: 30;
+  max-height: 6rem;
+}
+
+@keyframes enable-scroll {
+
+  0%,
+  99% {
+    overflow-y: hidden;
   }
 
-  .deal-image-container {
-    margin: 0.5rem 1rem 1.25rem;
-    background-color: var(--foreground);
-    border-radius: 0.75rem;
-    height: 8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    position: relative;
-    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-    transition: transform 0.3s ease;
+  100% {
+    overflow-y: auto;
   }
+}
 
-  .deal-image-container img {
-    max-height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-  }
-
-  .card-title {
-    position: relative;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--accent-orange);
-    transition: all 0.3s ease;
-    height: 3.25rem; /* Fixed height */
-    margin: 1rem;
-    
-    /* Use flexbox to center the child span */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center; /* Fallback for text alignment */
-  }
-
-  .card-title-text {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    max-width: 100%; /* Ensure span doesn't overflow its container */
-  }
-  
-  .card-title a {
-    text-decoration: none;
-    color: inherit;
-    transition: color 0.2s;
-  }
-  .group:hover .card-title:hover {
-    text-shadow: 0 0 15px rgba(var(--accent-orange-rgb), 0.6), 0 0 5px rgba(var(--accent-orange-rgb), 0.3);
-  }
-
-  .card-price {
-    text-align: center;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--foreground);
-    margin-bottom: 0.5rem;
-  }
-
-  .card-desc-small {
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-    padding: 0 1rem;
-    flex-grow: 1;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    display: -webkit-box;
-    -webkit-line-clamp: 6;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    max-height: 6.75rem; /* Lock height to prevent cutting off text. 6 lines * 1.5 line-height * 0.75rem font-size = 6.75rem */
-  }
-
-  .card-footer {
-    margin-top: auto;
-    padding: 0 1rem 0rem 1rem;
-  }
-  
-  .full-cover-link {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10;
-  }
-
-  .btn-action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--foreground);
-    font-weight: 700;
-    padding: 1.25rem 0;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 200ms;
-    background-color: var(--accent-red);
-    text-decoration: none;
-    box-shadow: 0 4px 10px 0 rgba(var(--accent-red-rgb), 0.4);
-    margin: 1.5rem 0.5rem 0.5rem;
-  }
-  .btn-action:hover {
-    background-color: var(--accent-red-hover);
-    box-shadow: 0 6px 20px rgba(var(--accent-red-rgb), 0.3);
-    transform: translateY(-1px);
-  }
-
-  .card-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.75rem;
-  }
-
-  .card-meta-item {
-    font-size: 0.65rem;
-    color: var(--text-muted-dark);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* AI Analysis Box */
-  .ai-wrapper {
-    position: relative;
-    height: 6rem;
-    margin: 0 1rem 1rem 1rem;
-    z-index: 20;
-  }
-
-  .ai-box {
-    box-sizing: border-box;
-    position: relative;
-    height: 100%;
-    padding: 0.5rem 0.75rem;
-    background-color: rgba(var(--accent-green-rgb), 0.08);
-    box-shadow: 0 0 10px rgba(var(--accent-green-rgb), 0.15);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(var(--accent-green-rgb), 0.1);
-    border-radius: 0.5rem;
-    /* Używamy konkretnych właściwości zamiast 'all', aby mieć pełną kontrolę nad overflow */
-    transition: max-height 0.5s ease-in-out, background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
-    overflow: hidden;
-    z-index:30;
-    max-height: 6rem;
-  }
-
-  @keyframes enable-scroll {
-    0%, 99% { overflow-y: hidden; }
-    100% { overflow-y: auto; }
-  }
-
-  /* 
+/* 
     AI Box Hover Effect: 
     This is a "controlled pop-out" effect. On hover, the box switches to absolute positioning 
     to break out of the card's layout constraints. We animate `max-height` instead of `height` 
     because `height: auto` is not animatable. This allows the box to expand to its full content size.
   */
-  .ai-box:hover {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%; /* Ensure it takes full width of the parent .ai-wrapper */
-    height: auto;
-    min-height: 6rem;
-    z-index: 50;
-    background-color: var(--card-background);
-    border-color: var(--accent-green);
-    box-shadow: 0 10px 40px -5px rgba(0,0,0,0.95), 0 0 20px rgba(var(--accent-green-rgb), 0.2);
-    max-height: 500px;
-    transition: max-height 0.5s ease-in-out, background-color 0s, border-color 0.5s, box-shadow 0.5s;
-    animation: enable-scroll 0.5s forwards;
-  }
+.ai-box:hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Ensure it takes full width of the parent .ai-wrapper */
+  height: auto;
+  min-height: 6rem;
+  z-index: 50;
+  background-color: var(--card-background);
+  border-color: var(--accent-green);
+  box-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.95), 0 0 20px rgba(var(--accent-green-rgb), 0.2);
+  max-height: 500px;
+  transition: max-height 0.5s ease-in-out, background-color 0s, border-color 0.5s, box-shadow 0.5s;
+  animation: enable-scroll 0.5s forwards;
+}
 
-  /* Nowy kontener Flexbox dla nagłówka AI Box */
-  .ai-box-header-wrapper {
-    display: flex;
-    justify-content: space-between; /* Rozpycha elementy na boki */
+/* Nowy kontener Flexbox dla nagłówka AI Box */
+.ai-box-header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  /* Rozpycha elementy na boki */
+  align-items: center;
+  flex-wrap: wrap;
+  /* Kluczowe: pozwala spaść elementowi niżej przy braku miejsca */
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.ai-box-title {
+  color: var(--accent-green);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0;
+  /* Margin przeniesiony do wrappera */
+  white-space: nowrap;
+  /* Tytuł nie powinien się łamać w środku */
+}
+
+.ai-box-title span {
+  position: relative;
+  top: 2px;
+}
+
+.ai-box-text {
+  font-size: 14px;
+  line-height: 1.2;
+  opacity: 0.95;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-box:hover .ai-box-text {
+  /* Unset the line clamp to show full text on hover */
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.ai-eval-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+  gap: 0.1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-green);
+  margin-bottom: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+/* Wymuszenie rozmiaru ikon w nagłówku oceny */
+.ai-eval-header svg {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  /* Zapobiega zgniataniu */
+}
+
+/* Primary jest teraz w Flexboxie, usuwamy absolute positioning */
+.ai-eval-header.primary {
+  margin: 0;
+  margin-top: 0.3rem;
+  margin-left: auto;
+  flex-shrink: 1;
+  /* Pozwala się kurczyć w razie potrzeby */
+}
+
+/* Responsive Adjustments */
+@media (min-width: 846px) {
+  .header-content {
+    flex-direction: row;
     align-items: center;
-    flex-wrap: wrap; /* Kluczowe: pozwala spaść elementowi niżej przy braku miejsca */
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
+    justify-content: flex-start;
+    /* Wyrównanie do lewej (logo i nav obok siebie) */
+    gap: 2.5rem;
+    /* Odstęp między logo a nawigacją na desktopie */
   }
 
-  .ai-box-title {
-    color: var(--accent-green);
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    margin-bottom: 0; /* Margin przeniesiony do wrappera */
-    white-space: nowrap; /* Tytuł nie powinien się łamać w środku */
+  .header-logo {
+    width: auto;
+    justify-content: flex-start;
   }
 
-  .ai-box-title span {
-      position: relative;
-      top: 2px;
-  }
-
-  .ai-box-text {
-    font-size: 14px;
-    line-height: 1.2;
-    opacity: 0.95;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .ai-box:hover .ai-box-text {
-    /* Unset the line clamp to show full text on hover */
-    display: block;
-    -webkit-line-clamp: unset;
-  }
-
-  .ai-eval-header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    text-align: right;
-    gap: 0.1rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--accent-green);
-    margin-bottom: 0.2rem;
-    margin-top: 0.2rem;
-  }
-
-  /* Wymuszenie rozmiaru ikon w nagłówku oceny */
-  .ai-eval-header svg {
-    width: 10px;
-    height: 10px;
-    min-width: 10px; /* Zapobiega zgniataniu */
-  }
-
-  /* Primary jest teraz w Flexboxie, usuwamy absolute positioning */
-  .ai-eval-header.primary {
-    margin: 0;
-    margin-top: 0.3rem;
+  .header-actions-container {
+    width: auto;
     margin-left: auto;
-    flex-shrink: 1; /* Pozwala się kurczyć w razie potrzeby */
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 0;
+    /* Reset marginesu z mobile */
+    flex-shrink: 1;
+    /* Pozwala kontenerowi się kurczyć */
+    min-width: 0;
   }
 
-  /* Responsive Adjustments */
-  @media (min-width: 846px) {
-    .header-content {
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start; /* Wyrównanie do lewej (logo i nav obok siebie) */
-      gap: 2.5rem; /* Odstęp między logo a nawigacją na desktopie */
-    }
-    
-    .header-logo {
-      width: auto;
-      justify-content: flex-start;
-    }
+  .search-wrapper.open {
+    width: 18rem;
+    flex-grow: 0;
+    /* Override mobile flex-grow */
+    flex-shrink: 1;
+    /* Pozwala searchowi się kurczyć gdy brakuje miejsca */
+    max-width: 100%;
+  }
 
-    .header-actions-container {
-      width: auto;
-      margin-left: auto;
-      gap: 0.75rem;
-      justify-content: flex-end;
-      margin-top: 0; /* Reset marginesu z mobile */
-      flex-shrink: 1; /* Pozwala kontenerowi się kurczyć */
-      min-width: 0;
-    }
+  /* On desktop, the results button is always visible */
+  .results-btn-wrapper.hidden-state {
+    opacity: 1;
+    transform: none;
+    max-width: 200px;
+    margin: 0;
+    pointer-events: all;
+    overflow: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    max-width: 200px !important;
+    display: block !important;
+    margin: 0 !important;
+  }
 
-    .search-wrapper.open {
-      width: 18rem;
-      flex-grow: 0; /* Override mobile flex-grow */
-      flex-shrink: 1; /* Pozwala searchowi się kurczyć gdy brakuje miejsca */
-      max-width: 100%;
-    }
+  .deals-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
 
-    /* On desktop, the results button is always visible */
-    .results-btn-wrapper.hidden-state {
-      opacity: 1;
-      transform: none;
-      max-width: 200px;
-      margin: 0;
-      opacity: 1 !important;
-      transform: none !important;
-      max-width: 200px !important;
-      display: block !important;
-      margin: 0 !important;
-    }
-
-    .deals-grid {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-    }
-
-    .nav-tabs-container {
-      justify-content: flex-start;
-      margin-top: 0; /* Reset marginesu z mobile */
-    }
+  .nav-tabs-container {
+    justify-content: flex-start;
+    margin-top: 0;
+    /* Reset marginesu z mobile */
   }
 }

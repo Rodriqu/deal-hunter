@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { 
+import {
   Bot, Plane, Cpu, CheckCircle, Zap
 } from 'lucide-react';
 
@@ -27,12 +27,16 @@ export interface Flight {
 }
 
 const FlightCard = ({ flight }: { flight: Flight }) => {
-  const formattedDate = new Intl.DateTimeFormat('pl-PL', {
-     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-  }).format(new Date(flight.publication_date));
+  const [formattedDate, setFormattedDate] = React.useState('');
+
+  React.useEffect(() => {
+    setFormattedDate(new Intl.DateTimeFormat('pl-PL', {
+      day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+    }).format(new Date(flight.publication_date)));
+  }, [flight.publication_date]);
 
   // Sortujemy oceny: priorytetowe i interesujące na górę
-  const sortedEvaluations = [...flight.evaluations].sort((a, b) => 
+  const sortedEvaluations = [...flight.evaluations].sort((a, b) =>
     (Number(b.is_interesting) - Number(a.is_interesting))
   );
 
@@ -43,45 +47,45 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
 
   return (
     <div className="deal-card group">
-      
+
       {/* 1. NAGŁÓWEK: TYTUŁ + CENA */}
       <h3 className="card-title">
-          <a href={flight.link} target="_blank" rel="noopener noreferrer" className="full-cover-link">
-            <span className="sr-only">Sprawdź lot</span>
-          </a>
-          <span className="card-title-text">{flight.title}</span>
+        <a href={flight.link} target="_blank" rel="noopener noreferrer" className="full-cover-link">
+          <span className="sr-only">Sprawdź lot</span>
+        </a>
+        <span className="card-title-text">{flight.title}</span>
       </h3>
-      
+
       <div className="card-price">
-          {flight.price || ''}
+        {flight.price || ''}
       </div>
 
       {/* Brak obrazka (zgodnie z wymaganiami), od razu przechodzimy do AI */}
 
       {/* 2. ANALIZA AI (MULTI) */}
       <div className="ai-wrapper">
-        <div 
+        <div
           className="ai-box"
           ref={aiBoxRef}
           onMouseLeave={() => { if (aiBoxRef.current) aiBoxRef.current.scrollTop = 0; }}>
-          
+
           {/* FLEX CONTAINER: Tytuł + Primary Header */}
           <div className="ai-box-header-wrapper">
             <div className="ai-box-title">
-                <Bot className="w-4 h-4" />
-                <span>Analiza AI ({interestingCount}/{flight.evaluations.length})</span>
+              <Bot className="w-4 h-4" />
+              <span>Analiza AI ({interestingCount}/{flight.evaluations.length})</span>
             </div>
-            
+
             {/* Renderujemy nagłówek pierwszej oceny tutaj, aby był w jednej linii z tytułem */}
             {primaryEval && (
-               <div className="ai-eval-header primary">
-                  <span>{primaryEval.strategy_id || 'AI'}</span>
-                  {primaryEval.is_interesting && <CheckCircle />}
-                  {primaryEval.is_priority && <Zap style={{ color: '#fbbf24' }} />}
-               </div>
+              <div className="ai-eval-header primary">
+                <span>{primaryEval.strategy_id || 'AI'}</span>
+                {primaryEval.is_interesting && <CheckCircle />}
+                {primaryEval.is_priority && <Zap style={{ color: '#fbbf24' }} />}
+              </div>
             )}
           </div>
-          
+
           {/* Lista ocen wewnątrz ai-box-text */}
           <div className="space-y-3">
             {sortedEvaluations.map((evalItem, idx) => (
@@ -95,7 +99,7 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
                   </div>
                 )}
                 <p className="ai-box-text">
-                    {evalItem.reason}
+                  {evalItem.reason}
                 </p>
               </div>
             ))}
@@ -109,23 +113,23 @@ const FlightCard = ({ flight }: { flight: Flight }) => {
 
       {/* 3. STOPKA */}
       <div className="card-footer">
-         <a 
-            href={flight.link} 
-            target="_blank"
-            className="btn-action"
-         >
-            SPRAWDŹ LOT 
-            <Plane className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
-         </a>
-         
-         <div className="card-meta-row">
-            <span className="card-meta-item">
-                {flight.created_by}
-            </span>
-            <span className="card-meta-item">
-                {formattedDate}
-            </span>
-         </div>
+        <a
+          href={flight.link}
+          target="_blank"
+          className="btn-action"
+        >
+          SPRAWDŹ LOT
+          <Plane className="ml-2 w-4 h-4 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
+        </a>
+
+        <div className="card-meta-row">
+          <span className="card-meta-item">
+            {flight.created_by}
+          </span>
+          <span className="card-meta-item">
+            {formattedDate}
+          </span>
+        </div>
       </div>
     </div>
   );
