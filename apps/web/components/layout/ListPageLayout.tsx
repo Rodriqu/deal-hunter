@@ -42,6 +42,12 @@ export default function ListPageLayout<T extends { id: any }>({
   const sortRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
+  const isActive = (path: string) => {
+    const current = (pathname || '/').replace(/\/$/, '') || '/';
+    const target = path.replace(/\/$/, '') || '/';
+    return current === target;
+  };
+
   const filteredItems = useMemo(() =>
     items.filter(item => searchFilter(item, deferredSearch.toLowerCase()))
     , [deferredSearch, items, searchFilter]);
@@ -97,7 +103,7 @@ export default function ListPageLayout<T extends { id: any }>({
               <Link
                 href="/"
                 prefetch={false}
-                className={`nav-tab-item ${(pathname || '/') === '/' ? 'active' : ''}`}
+                className={`nav-tab-item ${isActive('/') ? 'active' : ''}`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 Okazje
@@ -105,7 +111,7 @@ export default function ListPageLayout<T extends { id: any }>({
               <Link
                 href="/flights"
                 prefetch={false}
-                className={`nav-tab-item ${(pathname || '/') === '/flights' ? 'active' : ''}`}
+                className={`nav-tab-item ${isActive('/flights') ? 'active' : ''}`}
               >
                 <Plane className="w-4 h-4" />
                 Loty
