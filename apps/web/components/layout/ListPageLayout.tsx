@@ -97,7 +97,7 @@ export default function ListPageLayout<T extends { id: any }>({
               <Link
                 href="/"
                 prefetch={false}
-                className={`nav-tab-item ${pathname === '/' ? 'active' : ''}`}
+                className={`nav-tab-item ${(pathname || '/') === '/' ? 'active' : ''}`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 Okazje
@@ -105,7 +105,7 @@ export default function ListPageLayout<T extends { id: any }>({
               <Link
                 href="/flights"
                 prefetch={false}
-                className={`nav-tab-item ${pathname === '/flights' ? 'active' : ''}`}
+                className={`nav-tab-item ${(pathname || '/') === '/flights' ? 'active' : ''}`}
               >
                 <Plane className="w-4 h-4" />
                 Loty
